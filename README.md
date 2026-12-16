@@ -1,6 +1,11 @@
-# SINAL ZERO · Rota 07
+# SINAL ZERO
 
-**[Jogar o teste público](https://aigodsend15-ship-it.github.io/sinal-zero/)**
+- **[Explorar sozinho · Rota 07](https://aigodsend15-ship-it.github.io/sinal-zero/)**
+- **[Entrar com amigos · Mirante Zero beta](https://sinal-zero-beta.megasi-7439.chatgpt.site/)**
+
+A beta do Mirante é grátis e só pede apelido. Seus créditos e itens ficam neste navegador. O novo Expresso 07 liga a praça compartilhada à Estação Âmbar, que é explorada no modo solo. [Saiba como funciona a beta](./MIRANTE.md).
+
+## Rota 07 · modo solo
 
 Em primeira pessoa, passeie de bonde e siga a pé do Mercado até a Praça da Vazante e o Mirante do Canal. A rede de infraestrutura urbana conecta os três relés da Rota 07. Explore livremente ou compare seu tempo com seu próprio recorde, guardado neste navegador.
 
@@ -16,4 +21,4 @@ O teste é grátis, sem cadastro, pagamentos ou ranking online. O progresso e o 
 
 Use `python3 -m http.server 8000` nesta pasta e abra `http://localhost:8000/`.
 
-Só o cliente jogável é distribuído aqui. Não há dados de jogadores, credenciais ou backend de conta no repositório.
+A pasta principal é o jogo solo, hospedado no GitHub Pages. O pacote-fonte da beta fica em [mirante-fonte.zip](./mirante-fonte.zip); o servidor de presença do Mirante roda em outra hospedagem. Este repositório não contém dados de jogadores ou credenciais.
