@@ -16,6 +16,16 @@ Você pode olhar pela janela durante a travessia ou pular o trajeto. Na Estaçã
 a exploração é solo, com opção de voltar de trem ou direto à praça compartilhada.
 O som é opcional. A rota curta oferece modo de movimento reduzido.
 
+## Teleférico de Lumen
+
+Abra **Destinos → Transportes de Lumen** no Mirante. O mapa tem as rotas de ida
+e volta e o caminho para a garagem. A viagem de teleférico dura 34 segundos e
+cruza a Cascata de Néon. Alterne cabine e exterior, pause, pule ou salve um
+cartão-postal local. Em **Menos movimento**, a vista muda por etapas.
+O trem continua disponível pelo mesmo atalho e ganhou passageiros, plataforma
+mais detalhada e reflexos na cabine. Sons de vento, trilho, freio, roldana e água
+são gerados no navegador e só tocam se você ligar o som.
+
 ## Garagem e Corrida Âmbar
 
 A visita à garagem dá 20 créditos de teste, uma vez. Use créditos para equipar
@@ -35,3 +45,16 @@ de privacidade e não apaga a carteira local.
 sem dependências de runtime do npm; a presença usa um Worker e D1 separados.
 GitHub Pages hospeda a versão solo, não o Worker. O pacote não inclui modelo
 de áudio, chaves de acesso, dados de visitantes ou a identidade da hospedagem.
+
+
+## Referências de implementação
+
+- [Afterlight](https://developers.openai.com/blog/building-afterlight-with-astra)
+  e [Métro Paris](https://developers.openai.com/showcase/metro-paris), ambos
+  creditados ao GPT‑6.3 Astra na vitrine oficial, foram referências de leitura
+  de profundidade, materiais e presença humana. O jogo usa projeção procedural
+  em Canvas, sem reaproveitar os ativos nem alegar ray tracing.
+- [Last Return](https://github.com/StefanKnol/Last-Return), atribuído a Fable 5.2
+  pelo autor, foi referência de sons em camadas; a implementação e sons de Lumen
+  são originais. O catálogo da [Anthropic](https://www.anthropic.com/claude/fable)
+  confirma 5.2; as alegações públicas sobre um Fable Next não confirmam “5.5”.
