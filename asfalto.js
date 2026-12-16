@@ -42,7 +42,7 @@ export function asfalto(atlas){
    const pixels=imagem.data;pixels.fill(0);
    const sy=sin(p.yaw),cy=cos(p.yaw),sp=sin(p.pitch),cp=cos(p.pitch);
    const W=r.W/r.F,H=(r.H-y0)/r.F,u0=(y0-r.hH)/r.F,X=r.X,Y=r.Y,Z=r.Z;
-   const lados=loja[s],fresnel=s?.38:.46;
+   const lados=loja[s],fresnel=s?.38:.46,fator=1+3.35/Y;
    for(let j=0;j<h;j++){
      const v=u0+(j+.5)*H/h,den=v*cp-sp;
      if(den<.018)continue;
@@ -63,10 +63,29 @@ export function asfalto(atlas){
          const r=ponte?min(abs(u+13),abs(u+4)):abs(u+30);
          const sol=ponte?0:max(0,v*-1-160)*.11,azul=ponte?1/(1+r*r*.35):1/(1+r*r*.08)+1/(1+.07*(u+12)**2+.06*(v+157)**2);
          const k=(.78+.34*n+.33*ns),luz=glace*(ponte?p.reles>=1?1:.51:p.reles>=2?1:.58);
+         // A marquise cobreada da Oficina e os arcos do viaduto têm
+         // alturas diferentes. A poça usa a imagem virtual abaixo do piso.
+         let quente=0,claro=0;
+         if(ponte){
+           const a=X+(u-X)*fator,b=Z+(v-Z)*fator;
+           if(a> -12.5&&a< -4.5&&b> -146&&b< -126){
+             const d=min(abs(b+127),abs(b+136),abs(b+145));
+             const luz=glace/(1+7*d*d);
+             if(p.reles)claro=luz;else quente=luz
+           }
+         }else if(x< -20&&x<X-.18){
+           const d=(-31.15-x)/(x-X),a=abs(v+(v-Z)*d+153.4),h=Y*d+n*.48;
+           if(a<3.74&&h<4.74){
+             const borda=h>3.65||h<.96;
+             quente=glace*(borda?.63:abs(a-2.5)<.5?.86:.17);
+             claro=glace*(a<1.32&&abs(h-2.39)<.59?.9:.1);
+             if(p.reles>=3&&borda)claro+=quente*.8
+           }
+         }
          const o=(j*w+i)*4;
-         pixels[o]=21*k+glace*sol*50+azul*23*luz;
-         pixels[o+1]=32*k+glace*sol*27+azul*83*luz;
-         pixels[o+2]=48*k+glace*sol*15+azul*89*luz;
+         pixels[o]=21*k+glace*sol*50+azul*23*luz+120*quente+59*claro;
+         pixels[o+1]=32*k+glace*sol*27+azul*83*luz+62*quente+109*claro;
+         pixels[o+2]=48*k+glace*sol*15+azul*89*luz+23*quente+126*claro;
          pixels[o+3]=248;continue;
        }
        if(x<xE||x> -1.845||abs(zL)>15.4)continue;
@@ -109,6 +128,15 @@ export function asfalto(atlas){
        const halo=1/(1+abs(x+1.76)**2+zL*zL*.46);
        const rev=(s?1.3:1)*.75/(1+(x-xE)*.45);
        R+=halo*47+rev*(s?54:15);G+=halo*83+rev*23;B+=halo*68+rev*(s?18:31);
+       // Grelha na linha de gotejamento do toldo. Ranhuras recuam
+       // suavemente antes que o passo do sensor possa causar cintilação.
+       const calha=abs(x-xE-1.42);
+       if(calha<.165&&k<9){
+         const junta=floor((zL+15)*12)&15;
+         const a=calha>.144?1.24:calha>.124||junta===15?.13:calha<.027||junta===0?.76:junta&1?.24:.61;
+         const op=min(1,(9-k)*.27)*.87,aco=a*(1+n*.37);
+         R+=op*(74*aco-R);G+=op*(93*aco-G);B+=op*(104*aco-B)
+       }
        const o=(j*w+i)*4;pixels[o]=R;pixels[o+1]=G;pixels[o+2]=B;pixels[o+3]=247
      }
    }

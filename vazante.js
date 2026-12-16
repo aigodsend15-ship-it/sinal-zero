@@ -1,6 +1,7 @@
 // BAIRRO DA VAZANTE • praça pública ao norte do Mercado. Estruturas em
 // escala de metros e fachadas do atlas comum; sem carregamento de modelos.
 import {tela,semente} from './prisma.js';
+import {oficina} from './oficina.js';
 import {CAIS,PRACA,FIM,mistura} from './percurso.js';
 const {PI,sin,cos,abs,min,max,hypot}=Math;
 const TAU=PI*2,agua='#63f8e8',mel='#ffbe75',rosa='#ff6593',vidro='#6ad2df',ardosia='#14283b';
@@ -136,6 +137,7 @@ export function costa(r,p,a,t){
    farol(r,p,t);
    if(aberto)barca(r,t);
  }
+ if(aberto)oficina(r,p,t);
 }
 // Guarda-corpos contínuos, dois feixes de metal e juntas de vidro.
 function borda(r,p,x,z,u,v,cor){

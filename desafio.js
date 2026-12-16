@@ -137,12 +137,18 @@ export function criarDesafio(p,$,nav,som,avisar){
  async function partilhar(){
    if(!melhor)return;
    const msg='Rota 07 · Sinal Zero. Liguei a rede da Vazante em '+marca(melhor,true)+'. Qual é o seu tempo?';
-   // Apenas a marca local. Não envia identificadores, URLs privadas ou eventos.
-   let saida=msg;
-   try{
-     if(navigator.share){await navigator.share({text:msg});return}
-     if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(msg);saida='Recorde copiado. '+msg}
-   }catch(e){if(e.name==='AbortError')return}
+   // Edição pública: use o endereço fixo, nunca a origem da aba ou dados da conta.
+   const url='https://aigodsend15-ship-it.github.io/sinal-zero/';
+   const convite=msg+'\n'+url;
+   let saida=convite;
+   if(typeof navigator.share==='function'){
+     try{await navigator.share({text:msg,url});return}
+     catch(e){if(e?.name==='AbortError')return}
+   }
+   if(typeof navigator.clipboard?.writeText==='function'){
+     try{await navigator.clipboard.writeText(convite);saida='Recorde copiado. '+convite}
+     catch{}
+   }
    $('copia').textContent=saida;$('copia').hidden=false;
    $('copia').scrollIntoView({block:'nearest'})
  }
@@ -215,6 +221,6 @@ export function criarDesafio(p,$,nav,som,avisar){
    return q&&q[2]<=r.F*1.5&&Math.abs(q[0]-x)<max(21*kx,min(q[2]*.36,98))&&
       Math.abs(q[1]-y)<max(21*ky,min(q[2]*.35,91))
  }
- return {emRua,naRota,estufa,lugar,pausar,cancelar,preparar,painel,partilhar,painelRua,comando,voltar,apontar,agir,tocar,
+ return {ativo,emRua,naRota,estufa,lugar,pausar,cancelar,preparar,painel,partilhar,painelRua,comando,voltar,apontar,agir,tocar,
    soltar:()=>{guia=null}}
 }

@@ -4,6 +4,7 @@ import {criarResolucao} from './adaptive-resolution.js';
 import {tocarEstufa} from './estufa.js';
 import {criarPercurso,clamp,nomes} from './percurso.js';
 import {criarDesafio} from './desafio.js';
+import {criarColecao} from './colecao.js';
 import {criarCidade} from './cidade.js';
 import {desenharBonde} from './bonde2d.js';
 const $=id=>document.getElementById(id),elm=$('mundo'),area=$('andar');
@@ -25,6 +26,7 @@ const nav=criarNavegacao(p);
 const jogo=criarCidade(elm,desenharBonde);
 const livro=diario(p,$);
 const desafio=criarDesafio(p,$,nav,som,avisar);
+const colecao=criarColecao(p,$,nav,desafio,suspender,avisar);
 const baixo=!!(navigator.deviceMemory&&navigator.deviceMemory<=3);
 const resolucao=criarResolucao();
 let parado=false,leve=escolha('leve',baixo),recalcular=true,dprAnterior=0,ligado=false,sons=0,quadro=0,ant=0,
@@ -49,16 +51,17 @@ function limpar(){
 function suspender(valor,ler=false){
  if(valor===parado)return;
  parado=valor;som.pause?.(parado||document.hidden);limpar();
- const mapa=ler==='rota';
+ const mapa=ler==='rota',acervo=ler==='achados';
+ $('acervo').hidden=!valor||!acervo;
  desafio.pausar(parado||document.hidden);
  $('roteiro').hidden=!valor||!mapa;
  if(valor&&mapa)desafio.painel();
  $('caderno').hidden=!valor||ler!==true;$('suspenso').hidden=!valor||!!ler;$('interface').inert=valor;elm.inert=valor;
- if(valor){cancelAnimationFrame(quadro);$(mapa?'retomar':ler?'fechar':'continuar').focus({preventScroll:true})}
+ if(valor){cancelAnimationFrame(quadro);$(acervo?'guardar':mapa?'retomar':ler?'fechar':'continuar').focus({preventScroll:true})}
  else{elm.focus({preventScroll:true});controles();acordar()}
 }
 function controles(){
- livro.anotar();desafio.painelRua();
+ livro.anotar();desafio.painelRua();colecao.rua();
  const principal=$('principal'),sec=$('secundaria'),titulo=$('lugar');
  const tr=p.modo==='viagem';
  const rede=desafio.naRota();
@@ -150,6 +153,7 @@ elm.onpointerup=e=>{
          Math.abs(b[1]-y)<Math.max(24*ky,b[2]*1.57)){acao();return}
  }
  if(dedo!==null||teclas.size||!['rua','estufa','cabine'].includes(p.modo))return;
+ if(colecao.tocar(jogo.r,x,y,kx,ky)){precisa=true;return}
  desafio.soltar();
  const andando=nav.ativa();
  if(nav.tocar(jogo.r,x,y)||andando)avisar('');
@@ -160,6 +164,10 @@ elm.onpointercancel=elm.onlostpointercapture=e=>{if(olhando?.id===e.pointerId)ol
 elm.oncontextmenu=e=>e.preventDefault();
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.code==='KeyC'&&!e.repeat){
+   if(!parado)colecao.abrir();else if(!$('acervo').hidden)suspender(false);
+   return
+ }
  if(e.code==='KeyT'&&((!parado&&p.modo==='rua')||!$('roteiro').hidden)){if(!e.repeat)suspender(!parado,'rota');return}
  if(e.code==='KeyJ'&&(!parado||!$('caderno').hidden)){if(!e.repeat)suspender(!parado,true);return}
  if(e.code==='Escape'){if(!e.repeat)suspender(!parado);return}

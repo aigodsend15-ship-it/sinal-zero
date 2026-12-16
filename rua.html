@@ -17,7 +17,7 @@
 </head>
 <body>
 <main aria-label="Sinal Zero · Rua Lumen">
- <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. E para interagir, F para ver o mapa em Lumen ou entrar e sair da estufa. No Mercado, T abre a Rota 07."></canvas>
+ <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. E para interagir, F para ver o mapa em Lumen ou entrar e sair da estufa. No Mercado, T abre a Rota 07. C para ver os achados na rua."></canvas>
  <div id="interface">
    <header>
     <button class="local" id="diario" type="button" title="Diário de viagem (J)" aria-haspopup="dialog">
@@ -25,6 +25,10 @@
      <span><span class="marca">DIÁRIO <span id="marcas">0/3</span></span><span id="lugar">Rua Lumen</span></span>
     </button>
     <div id="util">
+     <button id="achados" type="button" title="Achados da Linha 07 (C)" aria-haspopup="dialog" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z M12 7 17 12 12 17 7 12Z"/><path d="M12 1v6m0 10v6"/></svg>
+      <span><span id="abrirNome">Achados</span><span id="contagem">0/3</span></span>
+     </button>
      <button type="button" aria-label="Olhar para o destino" title="Olhar para o destino (R)" id="mirar">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.1"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
      </button>
@@ -60,7 +64,7 @@
   <div class="pausa">
    <h1 id="titulo">Pausa</h1>
    <p><span class="cel">Toque</span><span class="pc">Clique</span> no chão para ir até lá. Arraste para olhar ou parar.<span class="cel"> Use o círculo para andar livremente.</span></p>
-   <p class="pc"><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>F</b> mapa ou estufa · <b>R</b> localizar · <b>T</b> Rota 07 no Mercado</p>
+   <p class="pc"><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>F</b> mapa ou estufa · <b>R</b> localizar · <b>C</b> achados · <b>T</b> Rota 07 no Mercado</p>
    <label class="ajuste" for="sensibilidade">Sensibilidade da câmera <output id="valor" for="sensibilidade">100%</output></label>
    <input id="sensibilidade" type="range" min="50" max="150" step="10" value="100">
    <fieldset>
@@ -89,6 +93,44 @@
    <p id="lembranca"></p>
    <button id="alternar" type="button" hidden></button>
    <button id="fechar" type="button">Voltar à cidade</button>
+  </section>
+ </div>
+ <div id="acervo" role="dialog" aria-modal="true" aria-labelledby="arquivo" hidden>
+  <section class="pausa">
+   <div class="topoFicha">
+    <div><p id="saldo"></p><h1 id="arquivo">Achados da Linha 07</h1></div>
+    <button type="button" id="guardar" aria-label="Voltar à rua" title="Voltar à rua (Esc)">×</button>
+   </div>
+   <div id="itens" role="group" aria-label="Escolha um lugar">
+    <button type="button" id="item0"><span id="marca0"></span>Lumen</button>
+    <button type="button" id="item1"><span id="marca1"></span>Mercado</button>
+    <button type="button" id="item2"><span id="marca2"></span>Mirante</button>
+   </div>
+   <div class="bancada">
+    <div id="mostruario">
+     <svg id="lacre" viewBox="0 0 168 168" aria-hidden="true">
+      <g stroke="currentColor" fill="none" stroke-width="1.3" stroke-linejoin="round">
+       <circle cx="84" cy="84" r="78" stroke-dasharray="1 6" stroke-width="5" opacity=".55"/>
+       <path d="M84 10 158 84 84 158 10 84Z M84 28 140 84 84 140 28 84Z" opacity=".35"/>
+       <path d="M67 27 84 10 101 27 M141 67 158 84 141 101 M67 141 84 158 101 141 M27 67 10 84 27 101" stroke-width="3"/>
+       <path d="M84 44 124 84 84 124 44 84Z M84 62 106 84 84 106 62 84Z" stroke-width="2"/>
+       <path d="M84 44V62M84 106V124M44 84H62M106 84H124"/><circle cx="84" cy="84" r="6" fill="currentColor"/>
+      </g>
+     </svg>
+     <button type="button" id="girar" hidden>
+      <canvas id="peca" width="1" height="1" aria-hidden="true"></canvas>
+      <span>Arraste para girar · toque para virar</span>
+      <span id="face" role="status"></span>
+     </button>
+    </div>
+    <div id="ficha" aria-live="polite" aria-atomic="true">
+     <p id="origem"></p>
+     <h2 id="objeto"></h2>
+     <p id="memoria"></p>
+     <p id="sintonia" hidden>107,7 FM · “Mãe, aqui é a Nina. Olha a aurora acima da Oficina das Nuvens!”</p>
+     <button type="button" id="obter"></button>
+    </div>
+   </div>
   </section>
  </div>
  <div id="roteiro" role="dialog" aria-modal="true" aria-labelledby="rede" hidden>

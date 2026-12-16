@@ -349,6 +349,7 @@ export function criarCidade(canvas,bonde){
    }
    if(!p.interior)bonde(r,p);
    if(naRua){
+     p.desenharAchados?.(r,p,t);
      if(s)p.desenharRele?.(r.ctx,r,t);
      pessoas.desenhar();
    }

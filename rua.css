@@ -149,3 +149,65 @@ kbd{font:650 .875rem/1.45 system-ui;border:1px solid #0b354781;padding:1px 7px;b
  #destino,#cronometro{font-size:.75rem}
  #etapa{font-size:.6rem}
 }
+#copia{overflow-wrap:anywhere}
+/* Achados. Lumen tem espaço para a legenda; no Mercado compacto o losango
+   volta à barra para não disputar a linha do cronômetro ou o joystick. */
+#util #achados{width:auto;gap:8px;padding:0 14px;color:#95ffe8;border-color:#91e4d777;background:#071724ef}
+#achados>span{display:flex;align-items:baseline;gap:6px;font-size:.86rem}
+#contagem{font-size:.74rem;font-variant-numeric:tabular-nums}
+#util #achados.descoberta{color:#071724;background:#99ffeb;border-color:white}
+#util #achados.descoberta svg{stroke-width:2.2}
+@media(max-width:465px){
+ #util #achados:not(.compacto){position:absolute;top:53px;right:0;padding:0 10px;gap:6px}
+ #achados:not(.compacto)>span{flex-direction:column;gap:0;align-items:start;font-size:.83rem}
+ #util #achados.compacto{width:44px;padding:0}
+ #achados.compacto>span{display:none}
+ #dica{max-width:calc(100% - var(--esq) - var(--dir) - 108px);font-size:.82rem}
+}
+@media(max-width:380px){
+ #diario:has(+ #util .compacto) svg{display:none}
+ #diario:has(+ #util .compacto) .marca{font-size:.68rem;letter-spacing:.12em}
+ #diario:has(+ #util .compacto) #lugar{font-size:.93rem}
+}
+#acervo{position:fixed;inset:0;z-index:2;background:#030b18c7;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;place-items:center;overflow:auto;touch-action:pan-y}
+#acervo .pausa{width:min(100%,24rem);max-width:100%;padding:18px;max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;border-color:#65879b77;background:#081828}
+.topoFicha{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#acervo h1{font-size:1.27rem;letter-spacing:-.032em;margin:3px 0}
+#saldo,#origem{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta);font-size:.7rem;margin:0}
+#guardar{font-size:1.45rem;line-height:1;width:44px;padding:0}
+#itens{display:flex;gap:6px;margin:12px 0}
+#itens button{flex:1;flex-direction:column;gap:3px;font-size:.82rem;min-height:48px;border-radius:10px;padding:3px}
+#itens span{font:700 .7rem ui-monospace,monospace}
+#itens button[aria-pressed="true"]{background:#102d3b;color:var(--tinta);border-color:var(--tinta)}
+.bancada{display:grid;align-items:center;gap:14px}
+#mostruario{color:var(--tinta);display:grid;place-items:center;position:relative;background:radial-gradient(closest-side,#1b4357a8,transparent 98%),repeating-linear-gradient(90deg,#96c8ec0a 0 1px,transparent 1px 20px),repeating-linear-gradient(#96c8ec0a 0 1px,transparent 1px 20px),#041220;border-radius:12px;min-width:0}
+#lacre{width:min(84%,164px,26vh);margin:18px auto;filter:drop-shadow(0 0 10px currentColor)}
+#girar{display:grid;justify-items:center;gap:4px;border:0;width:100%;background:transparent;border-radius:12px;padding:6px 0 10px;touch-action:none;cursor:grab;font-size:.74rem;font-weight:500}
+#girar:active{filter:none;cursor:grabbing}
+#face{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#peca{position:static;width:min(192px,32vh,90%);height:auto;pointer-events:none}
+#objeto{margin:.25rem 0;font-size:1.32rem;letter-spacing:-.02em}
+#memoria,#sintonia{font-size:.92rem;line-height:1.46;margin:0;user-select:text;-webkit-user-select:text}
+#sintonia{font-size:.85rem;border-left:2px solid var(--tinta);padding-left:10px;margin:10px 0 0;color:var(--tinta)}
+#obter{margin-top:14px;width:100%;background:var(--tinta);font-weight:730;color:#051423}
+@media(max-width:360px),(max-height:520px){
+ #acervo .pausa{padding:12px}
+ #acervo h1,#objeto{font-size:1.08rem}
+ #memoria{font-size:.86rem}
+ #itens{margin:8px 0}
+ #itens button{min-height:44px}
+}
+@media(min-width:560px){
+ #acervo .pausa{width:min(100%,36rem)}
+ .bancada{grid-template-columns:42% 1fr;gap:18px}
+ #itens button{flex-direction:row;gap:10px}
+ #mostruario{align-self:stretch}
+}
+@media(min-width:560px) and (max-height:380px){
+ #girar span{font-size:.66rem}
+ #sintonia{font-size:.74rem;margin-top:6px}
+ #obter{margin-top:8px}
+ #memoria,#sintonia{line-height:1.27}
+ #origem{font-size:.61rem}
+ .bancada{gap:12px}
+}
