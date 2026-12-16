@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07152b">
+<meta name="description" content="Explore a Rua Lumen em primeira pessoa. Encontre a baleia na chuva, passeie de bonde e veja florescer a Estufa Celeste.">
+<title>Sinal Zero · Noite das Lanternas</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2307152b'/%3E%3Cpath d='M4 9H16L24 24L32 9H44L24 43Z' fill='%2380ffe9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./mundo.css">
+<script defer src="./mundo.js"></script>
+
+<script type="module" src="./lumen.js"></script>
+</head>
+<body>
+<main>
+<div class="horizonte" aria-hidden="true"><canvas id="cidade"></canvas></div>
+<header>
+ <div class="marca"><svg width="30" height="26" viewBox="0 0 28 27" aria-hidden="true"><path d="M0 2h7.9L14 12.1 20.1 2H28L14 26z" fill="currentColor"/><path d="M11 2h6l-3 5z" fill="#fff"/></svg><span>VÉRTICE</span></div>
+ <nav aria-label="Opções do jogo">
+  <button id="eventos" aria-haspopup="dialog" aria-controls="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v5m12-5v5M3 10h18M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7Q3 5 5 5zM7 15h2m3 0h2"/></svg>Agenda</button>
+  <button id="perfil" aria-haspopup="dialog" aria-controls="acervo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1c0-8 16-8 16 0v1z"/></svg>Meu acervo</button>
+ </nav>
+</header>
+<section class="chamada" aria-labelledby="titulo">
+ <p class="edicao">Noite das Lanternas</p>
+ <h1 id="titulo"><span class="sr">Sinal Zero</span>
+ <svg class="logo" aria-hidden="true" viewBox="0 0 448 170">
+ <!-- SINAL ZERO: caracteres desenhados em duas fileiras; o O é o eclipse de Lumen. -->
+ <g fill="currentColor">
+ <path d="M18 0H91L80 17H24L18 23V30H69L84 45V60L67 76H0L11 59H61L66 54V47H15L0 32V17Z"/>
+ <path d="M100 0H120V76H100Z"/>
+ <path d="M136 0H154L204 49V0H223V76H205L155 27V76H136Z"/>
+ <path d="M232 76L277 0H302L347 76H324L315 61H265L274 46H306L289 16L255 76Z"/>
+ <path d="M355 0H375V59H448L438 76H355Z"/>
+ </g>
+ <g fill="#92ffeb">
+ <path d="M0 94H103V108L36 153H104L94 170H0V156L68 111H0Z"/>
+ <path d="M116 94H211L201 111H136V124H192L183 139H136V153H212L202 170H116Z"/>
+ <path fill-rule="evenodd" d="M225 94H305L322 111V130L304 145H292L326 170H295L265 146H245V170H225ZM245 111V129H295L302 123V117L296 111Z"/>
+ <path fill-rule="evenodd" d="M372 94H410A38 38 0 0 1 410 170H372A38 38 0 0 1 372 94ZM375 111A21 21 0 0 0 375 153H407A21 21 0 0 0 407 111Z"/>
+ </g></svg></h1>
+ <p id="pista">Na Rua Lumen, toque na poça azul. Três encontros acendem a cidade.</p>
+ <div class="portas">
+   <a id="explorar" class="entrar" href="./rua.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3L21 12 5 21Z" fill="currentColor" stroke="none"/></svg>Explorar de graça</a>
+   <a class="atelie" href="./atelie.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5L1 8l4 4 2-2v11h10V10l2 2 4-4-4-5h-3c-.5 5-7.5 5-8 0Z"/></svg>Ateliê</a>
+ </div>
+</section>
+<footer><p id="progresso">Lumen · Linha 07</p><button id="mov" hidden title="Pausar animação" aria-label="Pausar animação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg></button></footer>
+<noscript>Ative o JavaScript para jogar.</noscript>
+</main>
+<dialog id="agenda" aria-labelledby="agenda-titulo">
+ <div class="bar"><h2 id="agenda-titulo">Agenda</h2><button class="sair" aria-label="Fechar agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <div class="conteudo">
+ <p class="edicao">Livre · Sem horário marcado</p><h3>Noite das Lanternas</h3>
+ <p>Chame a baleia em Lumen, solte os peixes no Mercado e faça a árvore da Estufa florescer. Depois, pegue o bonde de volta e olhe para o céu.</p>
+ <a class="entrar" href="./rua.html">Explorar de graça</a>
+ <div class="poster"><h3>Eventos futuros</h3><p>Este teste é gratuito. Não há vendas nem eventos com data.</p></div>
+ </div>
+</dialog>
+<dialog id="acervo" aria-labelledby="acervo-titulo">
+ <div class="bar"><h2 id="acervo-titulo">Meu acervo</h2><button class="sair" aria-label="Fechar acervo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+ <div class="conteudo">
+ <p>Edição de teste: acervo local, sem cadastro ou compras.</p>
+ <p class="edicao">Neste navegador</p>
+ <div class="roupa"><div id="retrato" aria-hidden="true"></div>
+  <div><h3 id="peca">Seu primeiro visual</h3><p id="detalhe">Combine roupa, cor e emblema. Use “Guardar aqui” no ateliê para ver sua peça neste navegador.</p>
+  <a class="entrar" href="./atelie.html">Abrir ateliê</a></div>
+ </div>
+ <div class="poster"><h3>Noite das Lanternas</h3>
+ <ul id="memorias"><li>Lumen · baleia</li><li>Mercado · cardume</li><li>Estufa · flor</li></ul>
+ <p id="aviso">Os dados locais podem sumir se você apagar o histórico do site. Baixe a receita do visual para guardar uma cópia.</p></div>
+ </div>
+</dialog>
+</body></html>

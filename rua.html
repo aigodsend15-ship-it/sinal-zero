@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071523">
+<title>Vértice · Rua Lumen</title>
+<meta name="description" content="Na poça de Lumen, chame a baleia de luz. Pegue a linha 07 de Lumen até o Mercado e descubra a Estufa Celeste.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23081523'/%3E%3Cpath d='M5 10H16L24 24L32 10H43L24 43Z' fill='%237afbe2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./rua.css">
+<link rel="modulepreload" href="./percurso.js">
+<link rel="modulepreload" href="./navegacao.js">
+<link rel="modulepreload" href="./cidade.js">
+<link rel="modulepreload" href="./bonde2d.js">
+<script defer src="./rua-audio.js"></script>
+<script type="module" src="./rua.js"></script>
+</head>
+<body>
+<main aria-label="Rua Vértice">
+ <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. Pressione E para interagir ou F para chamar a baleia ou entrar e sair da estufa no Mercado."></canvas>
+ <div id="interface">
+   <header>
+    <button class="local" id="diario" type="button" title="Diário de viagem (J)" aria-haspopup="dialog">
+     <svg width="28" height="27" viewBox="0 0 28 27" aria-hidden="true"><path d="M0 2h7.9L14 12.1 20.1 2H28L14 26z" fill="currentColor"/><path d="M11 2h6l-3 5z" fill="#fff"/></svg>
+     <span><span class="marca">DIÁRIO <span id="marcas">0/3</span></span><span id="lugar">Rua Lumen</span></span>
+    </button>
+    <div id="util">
+     <button type="button" aria-label="Olhar para o destino" title="Olhar para o destino (R)" id="mirar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.1"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+     </button>
+     <button type="button" aria-label="Ativar som" title="Ativar som" id="som" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/><path class="on" d="M16 9q2 3 0 6m3-9q4.2 6 0 12"/></svg>
+     </button>
+     <button type="button" aria-label="Pausar" title="Pausar (Esc)" id="pausa">
+      <svg viewBox="0 0 24 24"><path stroke-width="3.7" d="M8 5v14m8-14v14"/></svg>
+     </button>
+    </div>
+   </header>
+   <div id="andar" aria-label="Controle de movimento. Arraste na direção desejada." role="group">
+    <svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="52"/><path d="M48 18l8-6 8 6 M48 94l8 6 8-6 M18 48l-6 8 6 8 M94 48l6 8-6 8"/></svg>
+    <span id="polegar"></span>
+   </div>
+   <div id="acoes">
+    <button id="chamado" type="button" hidden><kbd>F</kbd><span id="canto"></span></button>
+    <button id="principal" type="button" hidden><kbd>E</kbd><span id="comando"></span></button>
+    <button id="secundaria" type="button" hidden></button>
+   </div>
+   <div id="dica"><span class="pc">Clique no chão ou use <b>WASD</b> para andar</span><span class="cel">Toque no chão para andar</span>Arraste para olhar</div>
+   <div id="aviso" role="status" aria-live="polite"></div>
+ </div>
+ <div id="suspenso" role="dialog" aria-modal="true" aria-labelledby="titulo" hidden>
+  <div class="pausa">
+   <h1 id="titulo">Pausa</h1>
+   <p><span class="cel">Toque</span><span class="pc">Clique</span> no chão para ir até lá. Arraste para olhar ou parar.<span class="cel"> Use o círculo para andar livremente.</span></p>
+   <p class="pc"><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>F</b> baleia ou estufa · <b>R</b> localizar</p>
+   <label class="ajuste" for="sensibilidade">Sensibilidade da câmera <output id="valor" for="sensibilidade">100%</output></label>
+   <input id="sensibilidade" type="range" min="50" max="150" step="10" value="100">
+   <fieldset>
+    <legend>Inverter arrasto</legend>
+    <div class="eixos">
+     <label><input type="checkbox" id="inverterX"> Horizontal</label>
+     <label><input type="checkbox" id="inverterY"> Vertical</label>
+    </div>
+   </fieldset>
+   <label><input type="checkbox" id="movimento"> Reduzir movimento</label>
+   <label><input type="checkbox" id="leve"> Modo leve</label>
+   <button id="continuar" type="button">Continuar</button>
+   <a href="./index.html" id="voltar">Voltar ao portal</a>
+  </div>
+ </div>
+ <div id="caderno" role="dialog" aria-modal="true" aria-labelledby="noite" hidden>
+  <section class="pausa">
+   <p class="folha">DIÁRIO DE VIAGEM</p>
+   <h1 id="noite">Noite das Lanternas</h1>
+   <p id="historia"></p>
+   <ol>
+    <li><span id="pista0">·</span><span><b>Rua Lumen</b>Toque na poça azul para chamar a baleia.</span></li>
+    <li><span id="pista1">·</span><span><b>Mercado</b>Vá de bonde e solte o cardume da vitrine.</span></li>
+    <li><span id="pista2">·</span><span><b>Estufa Celeste</b>Entre pela porta ao lado do peixe. Toque na árvore.</span></li>
+   </ol>
+   <p id="lembranca"></p>
+   <button id="alternar" type="button" hidden></button>
+   <button id="fechar" type="button">Voltar à cidade</button>
+  </section>
+ </div>
+ <noscript>Para andar por Vértice, ative o JavaScript.</noscript>
+</main>
+</body>
+</html>

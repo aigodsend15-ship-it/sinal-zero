@@ -1,0 +1,88 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--m:#92ffeb;--b:#08182d;--p:clamp(24px,7vw,134px);--gap:clamp(16px,4vh,50px);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;background:#071224;color:#f4fcff}
+body,p,h1,h2,h3{margin:0}button,a,input{font:inherit;color:inherit}a{text-decoration:none}
+button{cursor:pointer;border:none;background:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffc07d;outline-offset:5px}
+main{isolation:isolate;position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:max(var(--gap),env(safe-area-inset-top)) max(var(--p),env(safe-area-inset-right)) max(var(--gap),env(safe-area-inset-bottom)) max(var(--p),env(safe-area-inset-left))}
+.horizonte,.horizonte:after,#cidade{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.horizonte{z-index:-1;background:radial-gradient(ellipse at 65% 56%,#336995 0,#152d53 43%,#06142a 90%)}
+.horizonte:after{content:'';background:linear-gradient(0deg,#030c1bef 0,transparent 24%,transparent 74%,#03091dc2),linear-gradient(90deg,#030a18f2,#050f21cd 25%,#05112a49 53%,transparent 68%)}
+header,nav,.marca,nav button,footer,.entrar,.atelie,.portas,.bar,.sair,#mov{display:flex;align-items:center}
+header,footer,.bar{justify-content:space-between}
+.marca{font-size:.83rem;letter-spacing:.24em;font-weight:770;gap:12px}.marca svg{color:var(--m)}
+nav{gap:clamp(15px,3vw,44px)}nav button,.atelie{font-weight:600;font-size:.96rem;gap:9px;min-height:45px;text-shadow:0 1px 5px #000}
+button svg,a svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.chamada{width:min(43vw,600px);padding:24px 0}
+.edicao{font-size:.815rem;letter-spacing:.235em;font-weight:690;text-transform:uppercase;color:#ffcd97}
+h1{margin:18px 0 22px}.logo{display:block;width:min(36vw,515px);height:auto;filter:drop-shadow(0 10px 24px #030c2260)}
+#pista{font-weight:440;max-width:33ch;color:#ecf9ff;font-size:clamp(1.025rem,1.45vw,1.28rem);text-wrap:pretty;text-shadow:0 2px 8px #05152a}
+.portas{margin-top:clamp(22px,4vh,42px);gap:clamp(14px,2.5vw,36px);flex-wrap:wrap}
+.entrar{display:inline-flex;justify-content:center;min-height:54px;padding:13px clamp(18px,2vw,34px);background:var(--m);font-weight:735;letter-spacing:-.015em;color:#041b26;border-radius:12px;gap:9px;box-shadow:0 6px 30px #07e4d029;white-space:nowrap}
+.entrar:hover,.entrar:focus-visible{background:#c6fff6}nav button:hover,.atelie:hover,.sair:hover,#mov:hover{color:var(--m)}
+footer{min-height:44px;color:#c5daec;font-size:.8rem;font-weight:610;letter-spacing:.135em;text-transform:uppercase}
+.sair,#mov{justify-content:center;flex:none;min-height:44px;min-width:44px;border-radius:100%;border:1px solid #b4e2f343;background:#0c203b80;color:#e7f3ff}
+#mov svg{width:18px;height:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{width:min(474px,calc(100% - 24px));border-radius:22px;color:inherit;background:#091a30;border:1px solid #39627b;padding:0;box-shadow:0 24px 75px #030b19ab;max-height:90vh;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#010919c9}
+.bar{background:#091a30;padding:15px 23px 12px;border-bottom:1px solid #23405a;position:sticky;top:0;z-index:2}
+h2{font-size:1.48rem;letter-spacing:-.035em}h3{font-size:1.12rem;letter-spacing:-.023em;margin-bottom:6px}
+.conteudo{padding:22px 24px 25px}.conteudo p:not(.edicao){color:#bed3e3}.conteudo .edicao{font-size:.78rem;letter-spacing:.13em;margin-bottom:12px}.conteudo .entrar{min-height:47px;padding:10px 17px;font-size:.97rem;margin-top:16px}
+.poster{border-top:1px solid #2d4a62;padding-top:16px;margin-top:20px}
+.roupa{display:flex;align-items:center;gap:16px}.roupa h3{overflow-wrap:anywhere}.roupa p{font-size:.96rem}
+#retrato:not(:empty){width:31%;flex:none;max-width:130px}
+#retrato svg{display:block;width:100%;height:auto}#retrato:empty{display:none}
+#memorias{list-style:none;padding:0;line-height:1.85;margin:8px 0 14px}#memorias li{display:flex;align-items:center;gap:9px;color:#c6d7e8}
+#memorias li:before{content:'';border:1px solid #74a2bc;width:10px;height:10px;border-radius:50%}
+#memorias li.visto:before{background:#ffcc88;box-shadow:0 0 11px #ffaf6384;border-color:#fff2da}
+#aviso{font-size:.885rem}
+#lumen-conta:not([hidden]){margin-bottom:20px}
+@media(max-width:830px){
+ :root{--p:clamp(19px,5.5vw,36px)}
+ .chamada{width:min(58vw,420px)}.logo{width:40vw}
+ .portas{gap:18px}.entrar{padding-inline:17px}
+ .atelie{gap:6px}
+}
+@media(max-aspect-ratio: 4/5),(max-width:620px) and (orientation:portrait){
+ :root{--gap:15px}
+ .horizonte{bottom:auto;height:min(73%,75svh)}
+ .horizonte:after{background:linear-gradient(0deg,#071224 0,#071224ac 23%,transparent 53%,#02102538 80%,#020b1ebe)}
+ .chamada{margin-top:max(22svh,68px);padding:14px 0 8px;width:100%}
+ header{margin-bottom:auto}
+ .logo{width:min(75vw,47vh,395px)}h1{margin:12px 0 15px}
+ #pista{font-size:1.025rem;max-width:36ch;line-height:1.4}
+ .portas{margin-top:18px;gap:22px}.entrar{min-height:51px;padding-inline:17px}
+ .edicao{font-size:.785rem;letter-spacing:.2em;text-shadow:0 1px 4px #071224}
+ .marca{font-size:.75rem;gap:8px;letter-spacing:.16em}.marca svg{width:23px;height:23px}
+ nav{gap:16px}nav button{font-size:.9rem;gap:5px}
+ nav svg{display:none}
+ footer{min-height:45px;font-size:.75rem;letter-spacing:.105em}
+}
+@media(max-width:360px){
+ :root{--p:16px;--gap:9px}
+ .marca span{display:none}
+ .portas{gap:15px}.entrar{padding-inline:13px;gap:5px;font-size:.93rem}
+ .atelie{font-size:.92rem;gap:5px}
+ .edicao{font-size:.75rem}.chamada{padding-top:0}
+ #pista{font-size:1rem}
+ .bar,.conteudo{padding-left:16px;padding-right:16px}
+ .roupa{gap:10px}.conteudo .entrar{padding-inline:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--gap:8px;--p:5vw}
+ .chamada{padding:8px 0;width:58vw}.logo{width:min(34vw,58vh)}
+ h1{margin:7px 0}#pista{font-size:1rem;max-width:36ch}.edicao{font-size:.75rem}
+ .portas{margin-top:11px;gap:16px}.entrar{font-size:.95rem;min-height:45px;padding:8px 14px;gap:5px}
+ .atelie{font-size:.9rem}footer{font-size:.75rem;min-height:44px}
+ .marca{font-size:.75rem}.marca svg{width:23px;height:22px}
+}
+@media(max-height:370px) and (orientation:landscape){
+ .chamada{position:relative;padding:3px 0}.logo{width:min(33vw,54vh)}.chamada .edicao{display:none}
+ footer{position:absolute;bottom:12px;right:var(--p)}footer p{display:none}
+ h1{margin:0 0 8px}
+}
+@media(max-width:525px) and (orientation:landscape){
+ .marca span{display:none}.chamada{width:74vw}.portas{gap:10px}
+ nav button svg{display:none}
+}
