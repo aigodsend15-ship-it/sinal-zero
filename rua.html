@@ -17,7 +17,7 @@
 </head>
 <body>
 <main aria-label="Sinal Zero · Rua Lumen">
- <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. E para interagir, F para ver o mapa em Lumen ou entrar e sair da estufa. No Mercado, T abre a Rota 07. C para ver os achados na rua."></canvas>
+ <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar ou pressione M para usar o mouse sem arrastar. Esc libera o cursor. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. E para interagir, Q para a ação secundária, F para ver o mapa em Lumen ou entrar e sair da estufa. No Mercado, T abre a Rota 07. C para ver os achados na rua."></canvas>
  <div id="interface">
    <header>
     <button class="local" id="diario" type="button" title="Diário de viagem (J)" aria-haspopup="dialog">
@@ -28,6 +28,10 @@
      <button id="achados" type="button" title="Achados da Linha 07 (C)" aria-haspopup="dialog" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z M12 7 17 12 12 17 7 12Z"/><path d="M12 1v6m0 10v6"/></svg>
       <span><span id="abrirNome">Achados</span><span id="contagem">0/3</span></span>
+     </button>
+     <button id="mouse" type="button" aria-label="Mouse livre" aria-pressed="false" aria-keyshortcuts="M" aria-controls="mundo" title="Olhar sem arrastar (M). Esc libera o cursor.">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
+      <span id="modoMouse">Mouse livre</span><kbd id="teclaMouse">M</kbd>
      </button>
      <button type="button" aria-label="Olhar para o destino" title="Olhar para o destino (R)" id="mirar">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.1"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
@@ -55,20 +59,21 @@
    <div id="acoes">
     <button id="chamado" type="button" hidden><kbd>F</kbd><span id="canto"></span></button>
     <button id="principal" type="button" hidden><kbd>E</kbd><span id="comando"></span></button>
-    <button id="secundaria" type="button" hidden></button>
+    <button id="secundaria" type="button" aria-keyshortcuts="Q" hidden></button>
    </div>
-   <div id="dica"><span class="pc">Clique no chão ou use <b>WASD</b> para andar</span><span class="cel">Toque no chão para andar</span>Arraste para olhar</div>
+   <div id="dica"><span class="pc">Clique no chão ou use <b>WASD</b> para andar<br>Arraste para olhar ou use <b>M</b> para olhar sem arrastar</span><span class="cel">Toque no chão para andar<br>Arraste para olhar</span></div>
+   <div id="mira" aria-hidden="true" hidden></div>
    <div id="aviso" role="status" aria-live="polite"></div>
  </div>
  <div id="suspenso" role="dialog" aria-modal="true" aria-labelledby="titulo" hidden>
   <div class="pausa">
    <h1 id="titulo">Pausa</h1>
    <p><span class="cel">Toque</span><span class="pc">Clique</span> no chão para ir até lá. Arraste para olhar ou parar.<span class="cel"> Use o círculo para andar livremente.</span></p>
-   <p class="pc"><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>F</b> mapa ou estufa · <b>R</b> localizar · <b>C</b> achados · <b>T</b> Rota 07 no Mercado</p>
+   <p class="pc"><b>M</b> olhar sem arrastar · <b>Esc</b> soltar o mouse · <b>P</b> pausa<br><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>Q</b> bateria em Lumen ou ação secundária · <b>F</b> mapa ou estufa · <b>R</b> localizar · <b>C</b> achados · <b>T</b> Rota 07 no Mercado</p>
    <label class="ajuste" for="sensibilidade">Sensibilidade da câmera <output id="valor" for="sensibilidade">100%</output></label>
    <input id="sensibilidade" type="range" min="50" max="150" step="10" value="100">
    <fieldset>
-    <legend>Inverter arrasto</legend>
+    <legend>Inverter câmera</legend>
     <div class="eixos">
      <label><input type="checkbox" id="inverterX"> Horizontal</label>
      <label><input type="checkbox" id="inverterY"> Vertical</label>

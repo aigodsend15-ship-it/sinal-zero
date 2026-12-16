@@ -21,7 +21,7 @@ function mapaRuido(){
  return [campo,q]
 }
 export function asfalto(atlas){
- const [granulado,nuvens]=mapaRuido();
+ const [granulado,nuvens]=mapaRuido(),passos=agua();
  const loja=atlas.lojas.map(g=>g.map(extrair));
  if(loja.some(g=>g.includes(null)))return ()=>{};
  const buffer=tela(2,2),b=buffer.getContext('2d');
@@ -37,7 +37,7 @@ export function asfalto(atlas){
      buffer.width=w;buffer.height=h;imagem=b.createImageData(w,h)
    }
    const hash=[w,h,p.reles,r.W,r.H,p.x,p.z,p.yaw,p.pitch,p.trem,p.porta,p.interior].join('|');
-   if(hash===chave){r.ctx.drawImage(buffer,0,y0,r.W,r.H-y0);return}
+   if(hash===chave){r.ctx.drawImage(buffer,0,y0,r.W,r.H-y0);passos(r,p,s);return}
    chave=hash;
    const pixels=imagem.data;pixels.fill(0);
    const sy=sin(p.yaw),cy=cos(p.yaw),sp=sin(p.pitch),cp=cos(p.pitch);
@@ -128,6 +128,15 @@ export function asfalto(atlas){
        const halo=1/(1+abs(x+1.76)**2+zL*zL*.46);
        const rev=(s?1.3:1)*.75/(1+(x-xE)*.45);
        R+=halo*47+rev*(s?54:15);G+=halo*83+rev*23;B+=halo*68+rev*(s?18:31);
+       // A luz vaza pelos vãos da oficina e da cozinha, não pelo rodapé.
+       // As juntas e o dreno continuam por cima deste rebote difuso.
+       if(!s&&x< -6.1&&z> -3&&z<9){
+         const bici=z>3,u=x-xE,v=abs(z-(bici?6:0));
+         const f=min(1,(4-u)*.8,u*2,(3-v)*1.45)*(1+n*.29+po*.21);
+         const ganho=f/(1+.57*(u-1.01)**2+.11*v*v);
+         if(bici){R+=ganho*30;G+=ganho*21;B+=ganho*52}
+         else{R+=ganho*65;G+=ganho*29;B+=ganho*11}
+       }
        // Grelha na linha de gotejamento do toldo. Ranhuras recuam
        // suavemente antes que o passo do sensor possa causar cintilação.
        const calha=abs(x-xE-1.42);
@@ -142,6 +151,108 @@ export function asfalto(atlas){
    }
    b.putImageData(imagem,0,0);
    r.ctx.drawImage(buffer,0,y0,r.W,r.H-y0);
+   passos(r,p,s);
  }
 }
 
+
+// O vidro vê o bonde do outro lado da calçada. Projeta-se a imagem virtual
+// na lâmina: ela desliza em relação à moldura e desaparece onde há balcão.
+export function vidro(r,x,z,t){
+ const d=r.X-x;
+ if(d<=0||d>9.3||abs(z-r.Z)>10)return;
+ const ciclo=z>3,left=ciclo?z-2.76:z+.26,right=z+2.76;
+ const pane=(a,b,i,j,c)=>{
+   a=max(left,a);b=min(right,b);i=max(.2,i);j=min(2.6,j);
+   if(a<b&&i<j)r.parede(x,a,x,b,i,j,c)
+ };
+ // Aproximação de Fresnel. A visão frontal deixa a loja quase transparente.
+ const dz=r.Z-(left+right)*.5,glance=1-d/Math.sqrt(d*d+dz*dz);
+ const b=r.ctx,old=b.globalAlpha;
+ b.globalAlpha=old*min(1,9.3-d,10-abs(z-r.Z))*(.42+.54*glance*glance);
+ pane(left,right,.2,2.6,'#92d7ff20');
+ pane(left,right,2.50,2.6,'#10283d52');
+ const f=d/(d+8.48),o=r.Z*(1-f),y=r.Y*(1-f);
+ const ref=(a,b,i,j,c)=>pane(o+f*a,o+f*b,y+f*i,y+f*j,c);
+ if(o+4.6*f>left&&o-4.6*f<right){
+   ref(-4.6,4.6,.31,2.91,'#13334b49');
+   for(const s of [-1,1]){
+     ref(s*2.69-1.34,s*2.69+1.34,.89,2.2,'#6699c141');
+     ref(s*1.2-.056,s*1.2+.056,.42,2.6,'#ffb56186');
+   }
+   ref(-4.6,4.6,2.65,2.79,'#8bffdf7e');
+   ref(-4.6,4.6,.46,.54,'#8bffdf5d');
+ }
+ const rail=d/(d+7.87);
+ pane(left,right,r.Y*(1-rail),r.Y*(1-rail)+rail*.023,'#93ffea6e');
+ // Condensação no lado de fora. As gotas têm coordenadas métricas, não são
+ // presas à câmera; a animação é suspensa pelo mesmo relógio da cidade.
+ if(d<4.1&&abs(dz)<5.4){
+   b.globalAlpha=min(old,b.globalAlpha*min(1,4.1-d,5.4-abs(dz))*1.8);
+   b.beginPath();
+   const n=r.eco?19:49;
+   for(let i=0;i<n;i++){
+     const u=(.13+i*.618034)%1;
+     const v=i%5?(.37+i*.37286)%1:(.47+i*.28153+t*(.033+.011*(i%3)))%1;
+     const a=r.ponto(x,2.54-v*2.28,left+.045+u*(right-left-.09));
+     if(!a||a[0]<0||a[0]>r.W||a[1]<0||a[1]>r.H)continue;
+     const h=min(16,max(1,a[2]*(i%5?.005:.031)));
+     b.moveTo(a[0],a[1]);b.lineTo(a[0],a[1]-h);
+   }
+   b.strokeStyle='#cbf4ff78';b.lineWidth=max(.72,r.W*.0011);b.stroke();
+ }
+ b.globalAlpha=old;
+ pingos(r,x,z,t);
+}
+// Ondas curtas no plano da rua. Projetar o anel no mundo em vez de deformar
+// uma elipse na tela mantém o ponto de impacto fixo quando o olhar gira.
+function onda(r,x,z,u,raio,cor){
+ if(u<0||u>=1)return;
+ const a=r.ponto(x,.039,z);
+ if(!a||a[0]<-60||a[0]>r.W+60||a[1]>r.H+60||a[1]<-60)return;
+ const c=r.ctx,d=raio*(.1+u*.9),alpha=c.globalAlpha;
+ c.beginPath();
+ for(let i=0;i<=12;i++){
+   const q=i*Math.PI/6,b=r.ponto(x+d*cos(q),.039,z+d*sin(q));
+   if(!b)return;
+   if(i)c.lineTo(b[0],b[1]);else c.moveTo(b[0],b[1])
+ }
+ c.globalAlpha=alpha*(1-u);c.strokeStyle=cor;
+ c.lineWidth=min(1.8,max(.7,a[2]*.004));c.stroke();c.globalAlpha=alpha;
+}
+function agua(){
+ // Quatro posições de pisada, nunca uma partícula por quadro. Sincroniza
+ // com o mesmo contador de passos que gera o som; sem arrasto no teleporte.
+ const pes=[];
+ let ultimo=-1;
+ return (r,p,s)=>{
+   const n=floor(p.passo/Math.PI);
+   if(s||p.reduzido||p.modo!=='rua'||p.x< -8.97){
+     ultimo=n;pes.length=0;return
+   }
+   if(n===ultimo+1&&n&&p.vel>.1){
+     const lado=n%2?.108:-.108;
+     pes.unshift({x:p.x+lado*cos(p.yaw),z:p.z+lado*sin(p.yaw),t:p.t});
+     if(pes.length>4)pes.pop()
+   }
+   ultimo=n;
+   if(p.pitch>.05||!pes.length)return;
+   for(const a of pes){
+     const age=(p.t-a.t)*.89;
+     if(age>1||age<0)break;
+     onda(r,a.x,a.z,age,.26,'#b6f2ff66');
+     if(!r.eco)onda(r,a.x,a.z,age-.14,.18,'#b6f2ff46')
+   }
+ }
+}
+function pingos(r,x,z,t){
+ if(!t||r.X<x+1.37)return;
+ for(let i=0;i<3;i++){
+   const q=z+(i===0?-2.51:i===1?.53:2.28);
+   const a=(t+.49*i+z*.13)%(1.44+i*.17),u=min(1,a/.844),f=x+.99+.205*u;
+   if(a<.844){
+     const y=3.54-3.5*u*u;
+     r.linha([[f-.003,y+.079*u,q],[f,y,q]],'#ccedff88',.005);
+   }else onda(r,f,q,(a-.844)*1.76,.142,z?'#b5e2ffa6':'#ffd491a6')
+ }
+}

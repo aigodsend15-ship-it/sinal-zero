@@ -81,7 +81,7 @@
       const jitter=c.createOscillator();
       jitter.frequency.value=4.9; jitter.connect(texture); texture.connect(carriage.gain); jitter.start();
       return {c,out,dc,b,road,roof,wide,close,steel,floorV,motor,motorV,pan,jitter,sweep,
-        live:false,next:0,stepAt:0,doorAt:0,chimeAt:0,mareAt:0,florAt:0,gotaAt:0,seq:0,voices:new Set(),targets:new Map()};
+        live:false,shop:'',shopAt:0,destaque:0,next:0,stepAt:0,doorAt:0,chimeAt:0,mareAt:0,florAt:0,gotaAt:0,seq:0,voices:new Set(),targets:new Map()};
     } catch (err) { if (c) c.close().catch(done); return null; }
   }
   function mix(g,t,force=false) {
@@ -98,9 +98,15 @@
         ease(p,v,t,k);
       }
     };
-    glide(g.wide.gain,rain*(.004+(.249+.047*speed)*open**1.75),.17,.003);
-    glide(g.sweep.gain,rain*.032*open,.21,.004);
-    glide(g.road.frequency,vidro?1280:2030+570*speed-540*shelter,.24,30);
+    lojas(g,t,inside);
+    // Dê espaço ao som da máquina depois do toque de confirmação. A
+    // envoltória entra e sai pelo mixer atual, sem adicionar temporizadores.
+    const foco=fit((g.destaque-t)*1.75);
+    // O toldo sobre a calçada amortece a chuva; preserva a dinâmica dos sons.
+    const coberto=!inside && !vidro && scene.z>=-3 && scene.z<=9 ? fit((-scene.x-7.3)*.46) : 0;
+    glide(g.wide.gain,rain*(.004+(.249+.047*speed)*open**1.75)*(1-.42*coberto)*(1-.49*foco),foco?.1:.23,.003);
+    glide(g.sweep.gain,rain*.032*open*(1-.49*foco),.21,.004);
+    glide(g.road.frequency,vidro?1280:2030+570*speed-540*shelter-620*coberto,.24,30);
     glide(g.close.gain,rain*(vidro?.112:inside*(.074+.042*gap)),.18,.003);
     glide(g.roof.frequency,vidro?755:440+950*gap,.23,21);
     // A pair of tiny, displaced impacts on glass. No timers or extra loop.
@@ -116,6 +122,45 @@
     glide(g.motor.frequency,70+52*ride,.24,2.2);
     glide(g.jitter.frequency,4.3+6.7*ride,.48,.21);
     if (g.pan) glide(g.pan.pan,fit(scene.sourcePan,-.84,.84)*(1-inside*.89),.21,.028);
+  }
+  // Duas fontes fixas na rua, a cada atualização do mixer (não do render).
+  // O som não segue o olhar; ao virar de costas, os canais se invertem.
+  function lojas(g,t,inside) {
+    const {x,z,yaw,oficio}=scene;
+    if (inside || vidro || !Number.isFinite(x+z+yaw) || x> -5.55 || z< -5 || z>10) {
+      g.shop=''; g.destaque=0; return;
+    }
+    const bike=z>2.525, id=bike?'ciclo':'bento';
+    const dx=-10.8-x,dz=(bike?6:-.95)-z;
+    const dist=Math.hypot(dx,dz), use=oficio===id;
+    if (dist>(use?5.65:4.5) || dist<.1) { g.shop=''; g.destaque=0; return; }
+    const key=use?id+'!':id, start=g.shop!==key;
+    if (!start && t<g.shopAt) return;
+    if (start) {
+      g.shop=key;
+      if (!use) { g.shopAt=t+.42; return; }
+    }
+    // Um toque de cerâmica no balcão e a roda livre no cavalete.
+    // Ao ativar a loja, a chaleira ou o motor entram no primeiro plano.
+    const pan=.85*(dx*Math.cos(yaw)+dz*Math.sin(yaw))/dist;
+    // O guia a pé para a 3,75 m da máquina: a janela de ação inclui essa
+    // posição; os ruídos de fundo continuam restritos à soleira da loja.
+    const v=use?fit((5.65-dist)*.52)/(1+.04*(dist-1.5)**2)
+               :fit((4.5-dist)*.57)/(1+.15*(dist-1)**2);
+    const a=t+(use&&start?.256:.016);
+    if (use&&start) g.destaque=t+1.62;
+    g.shopAt=t+6.3+1.6*Math.sin(.87*t);
+    if (v<.035) return;
+    if (bike) {
+      if (use) strike(g,a,1.29,.089*v,pan,{hz:112,to:295,a:.18,type:'triangle'});
+      for (let i=0;i<4;i++) {
+        strike(g,a+i*(.055+i*.013),.08,.225*v,pan,{noise:true,hz:1870-i*92,to:837,q:1.4,a:.003});
+      }
+    } else {
+      strike(g,a,.41,.055*v,pan,{hz:1150,to:1035,a:.004});
+      strike(g,a+.099,.31,.031*v,pan,{hz:1580,to:1458,a:.004});
+      if (use) strike(g,a+.12,1.84,.75*v,pan,{noise:true,hz:3290,to:1050,q:.71,a:.24});
+    }
   }
   function update(state) {
     if (state && typeof state==='object') scene=state;

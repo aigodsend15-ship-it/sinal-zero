@@ -211,3 +211,34 @@ kbd{font:650 .875rem/1.45 system-ui;border:1px solid #0b354781;padding:1px 7px;b
  #origem{font-size:.61rem}
  .bancada{gap:12px}
 }
+
+/* A mira coincide com o ponto principal do Prisma (r.hW, r.hH). */
+#util #mouse{display:none}
+@media(any-pointer:fine) and (min-width:560px){
+ #util #mouse{display:flex}
+ #mouse span,#mouse kbd{display:none}
+ #util #mouse[aria-pressed="true"]{color:var(--guia);border-color:var(--guia)}
+}
+@media(any-pointer:fine) and (min-width:740px){
+ #util #mouse{width:auto;gap:7px;font-size:.875rem;padding:0 12px}
+ #mouse span,#mouse kbd{display:inline-block}
+ #mouse kbd{font-size:.8rem;border-color:#96c2ce77;padding:0 5px}
+}
+#mira{position:absolute;left:50%;top:50.5%;width:6px;height:6px;transform:translate(-50%,-50%);background:#f3fffc;border-radius:50%;box-shadow:0 0 0 1px #001220bb,0 0 6px #05131d}
+#interface:has(#mouse[aria-pressed="true"]) #dica{visibility:hidden}
+
+@media(min-width:981px) and (min-height:541px) and (not (any-pointer:coarse)){
+ #secundaria::before{content:'Q';border:1px solid #83e4ff80;padding:3px 7px;border-radius:6px;margin-right:9px;font-size:.875rem}
+}
+/* O recibo fica acima do aro e da chaleira: o visitante vê a mudança
+   acontecer no instante em que liga a bateria. */
+@media(max-width:900px) and (min-height:521px),(orientation:portrait){
+ #acoes:has(#chamado:not([hidden])):has(#secundaria:not([hidden]))~#aviso:not(:empty){
+  top:max(calc(var(--top) + 139px),31%);bottom:auto;max-width:min(90%,380px);transform:translate(-50%,-50%)
+ }
+}
+@media(max-width:520px) and (orientation:landscape){
+ #acoes:has(#chamado:not([hidden])):has(#secundaria:not([hidden]))~#aviso:not(:empty){
+  top:auto;bottom:var(--rodape);left:42%;max-width:28%;padding:5px 7px
+ }
+}

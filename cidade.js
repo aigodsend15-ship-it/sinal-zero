@@ -4,6 +4,7 @@ import {desenharEstufa,portal} from './estufa.js';
 import {prisma,semente} from './prisma.js';
 import {desenharPoca} from './mare.js';
 import {asfalto} from './asfalto.js';
+import {vitrines} from './lojas.js';
 import {criarAtlas} from './atlas.js';
 import {costa,vazante} from './vazante.js';
 import {LINHA,clamp,mistura,CAIS,PRACA,FIM} from './percurso.js';
@@ -229,12 +230,14 @@ function calcada(r,p,t,piso){
  for(let j=1;j<=4;j++)r.solo(-1.59-j*.076,z-4.44-j*.1,1.59+j*.076,z+4.44+j*.1,.022,'#01061155');
 
 }
-function banca(r,a,s,b,x,t){
+function banca(r,a,s,b,x,t,p,vitrine){
  const co=s?quente:gelo;
  const {parede,linha,luz,fachada:painel}=r;
  for(let j=-2;j<=2;j++){
    const z=b+j*6;
-   painel(x,z+3,x,z-3,.04,4.28,a.lojas[s][j+2]);
+   const sala=!s&&(j===0||j===1);
+   if(sala)vitrine(r,p,x,z,j,t);
+   else painel(x,z+3,x,z-3,.04,4.28,a.lojas[s][j+2]);
    parede(x+.07,z-3,x+.07,z-2.89,0,5.34,'#0c1928');
    parede(x+.12,z-2.95,x+.12,z-2.92,.5,3.61,'#faebbb');
    const n=x+.97;
@@ -242,6 +245,7 @@ function banca(r,a,s,b,x,t){
    parede(n,z-3,n,z+3,3.54,3.66,'#071119');
    parede(n,z-3,n,z+3,3.55,3.59,co);
    for(let i=-2;i<=2;i++){
+     if(sala&&abs(i)<2)continue;
      const q=z+i*1.18;
      linha([[n,3.53,q],[n,3.18,q]],'#101824',.019);
      parede(n,q-.126,n,q+.126,2.91,3.23,i%2?co:amarelo);
@@ -319,7 +323,7 @@ function torres(){
  return torres;
 }
 export function criarCidade(canvas,bonde){
- const r=prisma(canvas),a=criarAtlas(),L=torres(),piso=asfalto(a),pessoas=vizinhanca(r);
+ const r=prisma(canvas),a=criarAtlas(),L=torres(),piso=asfalto(a),pessoas=vizinhanca(r),vitrine=vitrines();
  function desenhar(p,eco=false){
    r.pessoas.length=0;r.camera(p,eco);const t=p.reduzido?0:p.t;
    ceu(r,p,a);
@@ -343,7 +347,7 @@ export function criarCidade(canvas,bonde){
    if(naRua)pessoas.refletir(p,s,b,t);
    desenharPoca(r,p,t);
    if(noCais){
-     banca(r,a,s,b,x,t);
+     banca(r,a,s,b,x,t,p,vitrine);
      if(s)portal(r,p);
      toldo(r,a,s,b,x,t);
    }

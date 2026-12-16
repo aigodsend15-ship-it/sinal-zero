@@ -6,7 +6,7 @@ Em primeira pessoa, passeie de bonde e siga a pé do Mercado até a Praça da Va
 
 - Celular: arraste para olhar; use o controle circular ou toque no chão para caminhar.
 - PC: WASD anda; setas ou arrasto olham; E interage; J abre o diário e Esc pausa.
-- A pausa tem opções de sensibilidade, câmera e movimento reduzido.
+- A pausa tem opções de sensibilidade, câmera e movimento reduzido. No PC, entre no modo **Mouse livre** para olhar sem arrastar; Esc solta o cursor.
 - Abra **Achados da Linha 07** (C) na rua. Comece pela vitrine CICLO; as três peças são diferentes e gratuitas.
 - Ao compartilhar um tempo local, o convite leva ao endereço público do jogo.
 
