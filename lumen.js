@@ -1,5 +1,4 @@
 // Noite das Lanternas. Um único cenário pré-pintado, uma camada de movimento.
-import {drawWhale} from './whale.js';
 const {sin,cos,PI,max,min}=Math,TAU=2*PI;
 function pintar(canvas,W,H,alto){
  const c=canvas.getContext('2d'),u=H/800;
@@ -200,9 +199,6 @@ function pintar(canvas,W,H,alto){
 }
 export function animar(c,L,W,H,t){
  const u=H/800,{meio,chao,alto}=L;
- const len=min(W*(alto?.78:.48),H*.724);
- // A jubarte é exatamente o mesmo modelo do encontro na Rua Lumen.
- drawWhale(c,meio+len*.035*sin(t*.38),H*(alto?.413:.412)+len*.025*sin(t*.63),len,.37*t,{angle:-.148+.023*sin(.7*t),low:W<470,glow:1.29});
  for(let i=0;i<(alto?14:24);i++){
   const loop=(.618*i+t*(.012+.004*(i%4)))%1;
   const x=meio+W*((i*.386%1)-.5)*(alto?1.25:.63)+u*13*sin(t*.25+i);

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071523">
-<title>Vértice · Rua Lumen</title>
-<meta name="description" content="Na poça de Lumen, chame a baleia de luz. Pegue a linha 07 de Lumen até o Mercado e descubra a Estufa Celeste.">
+<title>Sinal Zero · Rota 07</title>
+<meta name="description" content="Cruze a cidade de bonde. Religue as luzes da Vazante em três pontos, sem pressa ou tentando superar seu próprio tempo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23081523'/%3E%3Cpath d='M5 10H16L24 24L32 10H43L24 43Z' fill='%237afbe2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./rua.css">
 <link rel="modulepreload" href="./percurso.js">
@@ -16,8 +16,8 @@
 <script type="module" src="./rua.js"></script>
 </head>
 <body>
-<main aria-label="Rua Vértice">
- <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. Pressione E para interagir ou F para chamar a baleia ou entrar e sair da estufa no Mercado."></canvas>
+<main aria-label="Sinal Zero · Rua Lumen">
+ <canvas id="mundo" tabindex="0" aria-label="Rua em primeira pessoa. Arraste para olhar. Toque no chão para andar. Use W, A, S, D ou o controle na tela para andar manualmente. E para interagir, F para ver o mapa em Lumen ou entrar e sair da estufa. No Mercado, T abre a Rota 07."></canvas>
  <div id="interface">
    <header>
     <button class="local" id="diario" type="button" title="Diário de viagem (J)" aria-haspopup="dialog">
@@ -36,6 +36,14 @@
      </button>
     </div>
    </header>
+   <button id="rota07" type="button" title="Rota 07 · percurso e desafio (T)" aria-haspopup="dialog" hidden>
+    <svg id="orientacao" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+     <circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" opacity=".42"/>
+     <path d="M12 4l6 14-6-3-6 3z" fill="currentColor"/>
+    </svg>
+    <span class="painel"><span id="etapa"></span><span id="destino"></span></span>
+    <span id="cronometro"></span>
+   </button>
    <div id="andar" aria-label="Controle de movimento. Arraste na direção desejada." role="group">
     <svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="52"/><path d="M48 18l8-6 8 6 M48 94l8 6 8-6 M18 48l-6 8 6 8 M94 48l6 8-6 8"/></svg>
     <span id="polegar"></span>
@@ -52,7 +60,7 @@
   <div class="pausa">
    <h1 id="titulo">Pausa</h1>
    <p><span class="cel">Toque</span><span class="pc">Clique</span> no chão para ir até lá. Arraste para olhar ou parar.<span class="cel"> Use o círculo para andar livremente.</span></p>
-   <p class="pc"><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>F</b> baleia ou estufa · <b>R</b> localizar</p>
+   <p class="pc"><b>WASD</b> andar · <b>Setas</b> olhar · <b>E</b> interagir · <b>F</b> mapa ou estufa · <b>R</b> localizar · <b>T</b> Rota 07 no Mercado</p>
    <label class="ajuste" for="sensibilidade">Sensibilidade da câmera <output id="valor" for="sensibilidade">100%</output></label>
    <input id="sensibilidade" type="range" min="50" max="150" step="10" value="100">
    <fieldset>
@@ -74,13 +82,40 @@
    <h1 id="noite">Noite das Lanternas</h1>
    <p id="historia"></p>
    <ol>
-    <li><span id="pista0">·</span><span><b>Rua Lumen</b>Toque na poça azul para chamar a baleia.</span></li>
-    <li><span id="pista1">·</span><span><b>Mercado</b>Vá de bonde e solte o cardume da vitrine.</span></li>
-    <li><span id="pista2">·</span><span><b>Estufa Celeste</b>Entre pela porta ao lado do peixe. Toque na árvore.</span></li>
+    <li><span id="pista0">·</span><span><b>Linha 07</b>Em Lumen, pegue o bonde e desça no Mercado.</span></li>
+    <li><span id="pista1">·</span><span><b>Rede da Vazante</b>Ligue os três relés: passarela, praça e mirante. Não precisa correr.</span></li>
+    <li><span id="pista2">·</span><span><b>Estufa Celeste</b>Entre na estufa junto ao cais do Mercado e toque na árvore.</span></li>
    </ol>
    <p id="lembranca"></p>
    <button id="alternar" type="button" hidden></button>
    <button id="fechar" type="button">Voltar à cidade</button>
+  </section>
+ </div>
+ <div id="roteiro" role="dialog" aria-modal="true" aria-labelledby="rede" hidden>
+  <section class="pausa">
+   <p class="folha">VAZANTE &nbsp; / &nbsp; ROTA 07</p>
+   <h1 id="rede">Luzes do canal</h1>
+   <svg id="mapa" viewBox="0 0 300 98" role="img" aria-label="De Lumen ao Mercado de bonde, depois a pé até a Vazante. Ramal da Estufa no Mercado." hidden>
+    <path d="M16 37h108l34 36h43" fill="none" stroke="#68edd6" stroke-width="5"/>
+    <path d="M124 37h159" fill="none" stroke="#ffcd82" stroke-width="4" stroke-dasharray="7 4"/>
+    <g fill="#071525" stroke="#68edd6" stroke-width="3"><circle cx="16" cy="37" r="8"/><circle cx="124" cy="37" r="8"/><circle cx="201" cy="73" r="6"/></g>
+    <g fill="#ffcd82"><circle cx="180" cy="37" r="5"/><circle cx="232" cy="37" r="5"/><circle cx="283" cy="37" r="7"/></g>
+    <g font-family="system-ui" font-size="14" fill="#eefffd" font-weight="600"><text x="6" y="19">Lumen</text><text x="92" y="19">Mercado</text><text x="228" y="19">Vazante</text><text x="215" y="78">Estufa</text></g>
+    <g font-family="system-ui" font-size="13"><text x="28" y="58" fill="#68edd6">Bonde 07</text><text x="244" y="58" fill="#ffcd82">A pé</text></g>
+   </svg>
+   <p id="briefing"></p>
+   <ol>
+    <li><span id="elo0">01</span><span><b>Passarela do Mercado</b>Ligue as placas de direção.</span></li>
+    <li><span id="elo1">02</span><span><b>Praça da Vazante</b>Acenda a iluminação da praça.</span></li>
+    <li><span id="elo2">03</span><span><b>Mirante do Canal</b>Envie o sinal ao outro lado.</span></li>
+   </ol>
+   <p id="resultado" role="status"></p>
+   <button id="retomar" type="button">Voltar ao passeio</button>
+   <button id="iniciar" type="button">Preparar desafio de tempo</button>
+   <button id="encerrar" type="button" hidden>Encerrar desafio</button>
+   <button id="refazer" type="button" hidden>Refazer sem relógio</button>
+   <button id="partilhar" type="button" hidden>Compartilhar recorde</button>
+   <p id="copia" role="status" hidden></p>
   </section>
  </div>
  <noscript>Para andar por Vértice, ative o JavaScript.</noscript>

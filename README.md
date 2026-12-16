@@ -1,17 +1,17 @@
-# SINAL ZERO · Rua Lumen
+# SINAL ZERO · Rota 07
 
 **[Jogar o teste público](https://aigodsend15-ship-it.github.io/sinal-zero/)**
 
-Uma cidade futurista em primeira pessoa. Chame a baleia na poça, vá de bonde ao Mercado e encontre a Estufa. Três descobertas acendem a Noite das Lanternas.
+Em primeira pessoa, passeie de bonde e siga a pé do Mercado até a Praça da Vazante e o Mirante do Canal. A rede de infraestrutura urbana conecta os três relés da Rota 07. Explore livremente ou compare seu tempo com seu próprio recorde, guardado neste navegador.
 
-- Celular: arraste para olhar, use o controle circular ou toque no chão para caminhar.
-- PC: WASD para andar, setas ou arrasto para olhar. E interage, F chama a baleia ou abre a estufa, J abre o diário e Esc pausa.
-- Na pausa: opções de câmera, redução de movimento e modo leve.
+- Celular: arraste para olhar; use o controle circular ou toque no chão para caminhar.
+- PC: WASD anda; setas ou arrasto olham; E interage; J abre o diário e Esc pausa.
+- A pausa tem opções de sensibilidade, câmera e movimento reduzido.
 
-O teste é grátis e não pede conta. O diário e o visual ficam neste navegador. O Ateliê exporta a imagem e a receita do visual. Não há checkout nem sincronização de conta nesta edição.
+O teste é grátis, sem cadastro, pagamentos ou ranking online. O progresso e o acervo do Ateliê ficam neste navegador. A receita da peça pode ser exportada.
 
 ## Rodar localmente
 
 Use `python3 -m http.server 8000` nesta pasta e abra `http://localhost:8000/`.
 
-Este repositório contém o cliente jogável da edição de teste. Não inclui dados de jogadores, credenciais, servidor de conta ou meios de pagamento.
+Só o cliente jogável é distribuído aqui. Não há dados de jogadores, credenciais ou backend de conta no repositório.

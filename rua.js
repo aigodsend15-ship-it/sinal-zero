@@ -3,7 +3,7 @@ import {diario} from './lanternas.js';
 import {criarResolucao} from './adaptive-resolution.js';
 import {tocarEstufa} from './estufa.js';
 import {criarPercurso,clamp,nomes} from './percurso.js';
-import {chamarMare,disponivel,tocaPoca,emCurso} from './mare.js';
+import {criarDesafio} from './desafio.js';
 import {criarCidade} from './cidade.js';
 import {desenharBonde} from './bonde2d.js';
 const $=id=>document.getElementById(id),elm=$('mundo'),area=$('andar');
@@ -24,6 +24,7 @@ const rota=criarPercurso(som,escolha('movimento',reduzir.matches)),{p}=rota;
 const nav=criarNavegacao(p);
 const jogo=criarCidade(elm,desenharBonde);
 const livro=diario(p,$);
+const desafio=criarDesafio(p,$,nav,som,avisar);
 const baixo=!!(navigator.deviceMemory&&navigator.deviceMemory<=3);
 const resolucao=criarResolucao();
 let parado=false,leve=escolha('leve',baixo),recalcular=true,dprAnterior=0,ligado=false,sons=0,quadro=0,ant=0,
@@ -48,18 +49,23 @@ function limpar(){
 function suspender(valor,ler=false){
  if(valor===parado)return;
  parado=valor;som.pause?.(parado||document.hidden);limpar();
- $('caderno').hidden=!valor||!ler;$('suspenso').hidden=!valor||ler;$('interface').inert=valor;elm.inert=valor;
- if(valor){cancelAnimationFrame(quadro);$(ler?'fechar':'continuar').focus({preventScroll:true})}
- else{elm.focus({preventScroll:true});acordar()}
+ const mapa=ler==='rota';
+ desafio.pausar(parado||document.hidden);
+ $('roteiro').hidden=!valor||!mapa;
+ if(valor&&mapa)desafio.painel();
+ $('caderno').hidden=!valor||ler!==true;$('suspenso').hidden=!valor||!!ler;$('interface').inert=valor;elm.inert=valor;
+ if(valor){cancelAnimationFrame(quadro);$(mapa?'retomar':ler?'fechar':'continuar').focus({preventScroll:true})}
+ else{elm.focus({preventScroll:true});controles();acordar()}
 }
 function controles(){
- livro.anotar();
+ livro.anotar();desafio.painelRua();
  const principal=$('principal'),sec=$('secundaria'),titulo=$('lugar');
  const tr=p.modo==='viagem';
- const a=p.acao,b=p.modo==='cabine'?(p.chegou?(p.estacao?'Ir a Lumen':'Ir ao Mercado'):'Descer'):p.modo==='rua'&&p.alvo==='cardume'?'Voltar ao bonde':'';
- const ativo=emCurso(p);
- const canto=p.modo==='estufa'?'Sair da estufa':p.modo==='rua'&&p.estacao?'Entrar na estufa':!disponivel(p)?'':ativo?'Localizar baleia':p.revelado?'Reunir cardume':p.mare?'Chamar de novo':'Chamar a baleia';
- const local=p.modo==='estufa'?'Estufa Celeste':ativo?'Maré de Cima':tr?(p.estacao?'Para Lumen':'Para o Mercado'):p.modo==='cabine'&&!p.chegou?'Linha 07':p.estacao?nomes[1]:'Rua Lumen';
+ const rede=desafio.naRota();
+ const a=rede?desafio.comando():p.acao;
+ const b=rede?desafio.voltar():p.modo==='cabine'?(p.chegou?(p.estacao?'Ir a Lumen':'Ir ao Mercado'):'Descer'):'';
+ const canto=p.modo==='estufa'?'Sair da estufa':desafio.estufa()?'Entrar na estufa':p.modo==='rua'&&!p.estacao?'Mapa da linha':'';
+ const local=p.modo==='estufa'?'Estufa Celeste':desafio.emRua()?desafio.lugar():tr?(p.estacao?'Para Lumen':'Para o Mercado'):p.modo==='cabine'&&!p.chegou?'Linha 07':p.estacao?nomes[1]:'Rua Lumen';
  const id=[a,b,local,canto].join('/');
  if(id!==cache){
     $('chamado').hidden=!canto;$('canto').textContent=canto;
@@ -67,20 +73,22 @@ function controles(){
     sec.textContent=b;sec.hidden=!b;titulo.textContent=local;
     document.documentElement.style.setProperty('--guia',p.modo==='estufa'?'#ffb9d0':p.estacao?'#ffce83':'#96ffe5');
  }
- $('dica').style.opacity=(p.mare||p.olha||p.andou||nav.ativa()||p.entrada||p.modo!=='rua')?'0':'1';
+ $('dica').style.opacity=(p.estacao||p.olha||p.andou||nav.ativa()||p.entrada||p.modo!=='rua')?'0':'1';
 }
 function canto(){
- if(parado)return;
+ if(parado||$('chamado').hidden)return;
  nav.cancelar();
- if(p.modo==='estufa'||p.modo==='rua'&&p.estacao){
+ if(p.modo==='estufa'||desafio.estufa()){
    rota.estufa();limpar();controles();precisa=true;return;
  }
- if(!disponivel(p))return;
- chamarMare(p,som,jogo.r);controles();precisa=true;
+ if(p.modo==='rua'&&!p.estacao)abrirRota();
 }
+function abrirRota(){suspender(true,'rota')}
 function acao(b=false){
  if(parado)return;
- nav.cancelar();rota.agir(b);controles();precisa=true;
+ if(desafio.naRota())desafio.agir(b,abrirRota);
+ else{nav.cancelar();rota.agir(b)}
+ controles();precisa=true;
 }
 function eixo(e){
  if(e.pointerId!==dedo)return;
@@ -133,15 +141,16 @@ elm.onpointerup=e=>{
  if(!(x>=0&&x<elm.width&&y>=0&&y<elm.height))return;
  // Interações do cenário têm prioridade sobre a rota para o piso.
  const alvo=tocarEstufa(jogo.r,p,x,y);
- if(alvo==='porta'){canto();return}
+ if(alvo==='porta'&&(desafio.estufa()||p.modo==='estufa')){canto();return}
  if(alvo==='arvore'){acao();return}
- if(p.modo==='rua'){
-   if(tocaPoca(jogo.r,p,x,y)){canto();return}
+ if(desafio.tocar(jogo.r,x,y,kx,ky)){acao();return}
+ if(p.modo==='rua'&&!desafio.naRota()){
    const a=rota.foco(),b=jogo.r.ponto(a.x,a.y,a.z);
    if(b&&Math.abs(b[0]-x)<Math.max(24*kx,b[2]*1.38)&&
          Math.abs(b[1]-y)<Math.max(24*ky,b[2]*1.57)){acao();return}
  }
  if(dedo!==null||teclas.size||!['rua','estufa','cabine'].includes(p.modo))return;
+ desafio.soltar();
  const andando=nav.ativa();
  if(nav.tocar(jogo.r,x,y)||andando)avisar('');
  else avisar(e.pointerType==='mouse'?'Clique no chão para andar.':'Toque no chão para andar.');
@@ -151,6 +160,7 @@ elm.onpointercancel=elm.onlostpointercapture=e=>{if(olhando?.id===e.pointerId)ol
 elm.oncontextmenu=e=>e.preventDefault();
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.code==='KeyT'&&((!parado&&p.modo==='rua')||!$('roteiro').hidden)){if(!e.repeat)suspender(!parado,'rota');return}
  if(e.code==='KeyJ'&&(!parado||!$('caderno').hidden)){if(!e.repeat)suspender(!parado,true);return}
  if(e.code==='Escape'){if(!e.repeat)suspender(!parado);return}
  if(parado)return;
@@ -166,7 +176,13 @@ document.addEventListener('keyup',e=>teclas.delete(e.code));
 $('chamado').onclick=canto;
 $('principal').onclick=()=>acao();
 $('secundaria').onclick=()=>acao(true);
-function mirar(){nav.cancelar();rota.recentrar();precisa=true}
+function mirar(){nav.cancelar();if(!desafio.apontar())rota.recentrar();precisa=true}
+$('rota07').onclick=abrirRota;
+$('retomar').onclick=()=>suspender(false);
+$('iniciar').onclick=()=>{desafio.preparar(true);suspender(false)};
+$('refazer').onclick=()=>{desafio.preparar(false);suspender(false)};
+$('encerrar').onclick=()=>{desafio.cancelar();suspender(false)};
+$('partilhar').onclick=desafio.partilhar;
 $('mirar').onclick=mirar;
 $('pausa').onclick=()=>suspender(true);
 $('diario').onclick=()=>suspender(true,true);
@@ -212,8 +228,7 @@ const k=code=>Number(teclas.has(code));
 function frame(tempo){
  if(parado||document.hidden)return;
  quadro=requestAnimationFrame(frame);
- const anterior=emCurso(p);
- const mudando=nav.ativa()||p.modo==='estufa'&&p.t-p.pulso<4.8&&!p.reduzido||anterior&&!p.reduzido||dedo!==null||olhando||teclas.size||!p.acao||p.vel>.1||p.luz>0&&p.luz<1;
+ const mudando=nav.ativa()||p.modo==='estufa'&&p.t-p.pulso<4.8&&!p.reduzido||dedo!==null||olhando||teclas.size||!p.acao||p.vel>.1||p.luz>0&&p.luz<1;
  const wait=mudando?(leve?25:13):(p.reduzido?124:leve?62:40);
  if(!precisa&&tempo-ant<wait)return;
  const dt=ant?clamp((tempo-ant)*.001,0,.13):.016;ant=tempo;
@@ -227,10 +242,7 @@ function frame(tempo){
  controles();
  if(ligado&&tempo>proximoSom){audio();proximoSom=tempo+83}
  if(recalcular||dprAnterior!==(devicePixelRatio||1))tamanho();
- if(!precisa&&!mudando&&p.reduzido){
-   const t=p.mare?p.t-p.mare.inicio:0;
-   if(!anterior||t>1.1&&t<7.3)return;
- }
+ if(!precisa&&!mudando&&p.reduzido)return;
  const t=performance.now();
  jogo.desenhar(p,leve);nav.desenhar(jogo.r);precisa=false;
  const custo=performance.now()-t;
@@ -243,7 +255,7 @@ function acordar(){
 addEventListener('blur',limpar);
 addEventListener('resize',()=>{limpar();recalcular=true});
 document.addEventListener('visibilitychange',()=>{
- limpar();som.pause?.(document.hidden||parado);
+ limpar();som.pause?.(document.hidden||parado);desafio.pausar(document.hidden||parado);
  if(document.hidden)cancelAnimationFrame(quadro);else acordar();
 });
 addEventListener('pageshow',acordar);

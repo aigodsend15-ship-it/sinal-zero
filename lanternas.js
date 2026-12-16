@@ -2,10 +2,18 @@
 // O progresso sobrevive à troca de cena e, se permitido, à próxima visita.
 import {semente,tela} from './prisma.js';
 import {clamp,suave} from './percurso.js';
-const KEY='lumen.noite.v1', {sin,cos,abs,PI,hypot}=Math;
+const KEY='lumen.noite.v2', {sin,cos,abs,PI,hypot}=Math;
 export function diario(p,$){
  let memoria=0,local=true,ativa=true;
- const ler=()=>{try{const x=localStorage.getItem(KEY);return /^[0-7]$/.test(x)?Number(x):0}catch{local=false;return 0}};
+ function ler(){
+   try{
+     const x=localStorage.getItem(KEY);
+     if(/^[0-7]$/.test(x))return Number(x);
+     // Do diário anterior só a visita à árvore tem o mesmo significado.
+     const v1=localStorage.getItem('lumen.noite.v1');
+     return /^[0-7]$/.test(v1)?Number(v1)&4:0;
+   }catch{local=false;return 0}
+ }
  function pintar(){
    const n=(memoria&1)+((memoria>>1)&1)+(memoria>>2);
    $('marcas').textContent=n+'/3';
@@ -14,11 +22,11 @@ export function diario(p,$){
    $('lembranca').textContent=local?'O diário fica neste navegador.':'O diário vale só nesta visita.';
    $('alternar').hidden=n!==3;
    $('alternar').textContent=ativa?'Voltar à chuva':'Acender lanternas';
-   $('historia').textContent=n===3?(ativa?'As lanternas seguiram a Linha 07. Volte a Lumen e olhe pela janela.':'A noite de chuva voltou. Você pode reacender as lanternas.'):'Três gestos iluminam a cidade. Descubra na ordem que quiser.';
+   $('historia').textContent=n===3?(ativa?'As lanternas seguiram a Linha 07. Volte a Lumen e olhe pela janela.':'A noite de chuva voltou. Você pode reacender as lanternas.'):'Os moradores penduram as lanternas quando a rede e a estufa voltam a funcionar.';
    p.festa=n===3&&ativa;
  }
  function anotar(){
-   const novas=(p.mare?1:0)|(p.revelado?2:0)|(p.flor?4:0);
+   const novas=(p.estacao===1&&p.modo==='rua'?1:0)|(p.reles===3?2:0)|(p.flor?4:0);
    if((memoria|novas)===memoria)return;
    memoria|=novas|ler();
    try{localStorage.setItem(KEY,String(memoria))}catch{local=false}
@@ -26,7 +34,7 @@ export function diario(p,$){
    pintar()
  }
  function alternar(){if(memoria===7){ativa=!ativa;p.acesa=p.t;pintar()}}
- memoria=ler();p.acesa=-30;pintar();
+ memoria=ler();p.reles=memoria&2?3:0;p.acesa=-30;pintar();
  return {anotar,alternar}
 }
 // Texturas rasas e reutilizáveis, com frisos de papel, pavio e franjas.
@@ -65,7 +73,7 @@ function preparar(){
    rede.push([x,h,z,.42+rnd()*.51,rnd()*14,Math.floor(rnd()*3)])
  }
  // Aglomerados acima das portas emolduram a vista no desembarque
- // e na saída da estufa sem esconder o cardume no celular.
+ // e na saída da estufa sem esconder a sinalização da rua.
  rede.push(
    [-8.6,4.21,1.55,.83,.9,1],[-9.2,4.85,.8,.57,2.65,2],
    [-8.85,4.45,-1.15,.69,5.35,0],

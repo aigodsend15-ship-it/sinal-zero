@@ -258,15 +258,4 @@ export function desenharEstufa(r,p,a,t){
    r.leque(...pt,a.torres[i%5],12,14+(i*7%5)*4,.64);
  }
  pavimento(r,u,t);estrutura(r,p,a,jardim,t,u);copa(r,p,jardim,u,t);
- if(p.revelado){
-   // Os peixes do Mercado encontram o jardim, sem bloquear a passagem.
-   for(let j=0;j<8;j++){
-     const ang=j*2.398+t*(.23+.06*sin(j)),d=3.8+.77*sin(1.7*j),x=sin(ang)*d,z=cos(ang)*d;
-     if(x*p.x+z*p.z<0||hypot(x-p.x,z-p.z)<1.26)continue;
-     const y=2.05+.63*cos(j+t*.61);
-     r.leque(x,y,z,a.peixe[j%4],.72,.33,.89,.1*sin(t+j));
-     r.luz(x,y,z,1.22,mel,.27);
-   }
- }
-
 }

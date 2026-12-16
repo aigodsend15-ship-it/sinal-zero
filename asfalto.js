@@ -2,7 +2,7 @@
 // encontra a vitrine ou o bonde. O pavimento interfere na reflexão no mundo,
 // e não em UV da câmera. A malha menor é independente do tamanho do visor.
 import {tela,semente,extrair} from './prisma.js';
-import {LINHA} from './percurso.js';
+import {LINHA,CAIS,PRACA,FIM} from './percurso.js';
 const {min,max,abs,floor,sin,cos}=Math;
 function mapaRuido(){
  const campo=new Float32Array(256*256),R=semente(2203);
@@ -29,14 +29,14 @@ export function asfalto(atlas){
  return (r,p,s)=>{
    if(p.interior&&p.modo==='viagem'&&p.porta<.2)return;
    const xE=s?-15.1:-10.1,zE=-s*LINHA;
-   if(abs(p.z-zE)>32||r.horizonte>r.H||r.X> -1.2&&sin(p.yaw)>.6)return;
+   if((!s||p.z>CAIS)&&abs(p.z-zE)>32||r.horizonte>r.H||r.X> -1.2&&sin(p.yaw)>.6)return;
    const y0=max(0,floor(r.horizonte));
    const w=min(r.W,r.eco?250:502),h=min(floor((r.H-y0)*w/r.W)+1,r.eco?204:356);
    if(h<2)return;
    if(buffer.width!==w||buffer.height!==h){
      buffer.width=w;buffer.height=h;imagem=b.createImageData(w,h)
    }
-   const hash=[w,h,r.W,r.H,p.x,p.z,p.yaw,p.pitch,p.trem,p.porta,p.interior].join('|');
+   const hash=[w,h,p.reles,r.W,r.H,p.x,p.z,p.yaw,p.pitch,p.trem,p.porta,p.interior].join('|');
    if(hash===chave){r.ctx.drawImage(buffer,0,y0,r.W,r.H-y0);return}
    chave=hash;
    const pixels=imagem.data;pixels.fill(0);
@@ -51,6 +51,24 @@ export function asfalto(atlas){
      let x=X+frente*sy+(.5-w*.5)*dx,z=Z-frente*cy+(.5-w*.5)*dz;
      for(let i=0;i<w;i++,x+=dx,z+=dz){
        const zL=z-zE;
+       // Na ponte e na praça a cor refletida vem do vidro lateral,
+       // das luminárias e das coberturas em vez do casco do bonde.
+       if(s&&z<CAIS){
+         const ponte=z>PRACA;
+         if(ponte?(x< -13.4||x> -3.6):(z<FIM-.42||x< -30.4||x> -2.6))continue;
+         const iu=(floor(x*48)&255)+(floor(z*46)&255)*256;
+         const n=granulado[iu]-.5,ns=nuvens[(floor(x*38)&255)+(floor(z*34)&255)*256];
+         const rug=max(0,.68-ns),glace=(1+n*.63)/(1+86*rug*rug);
+         const u=x+(.44*n+.38*(ns-.6)),v=z+.6*n;
+         const r=ponte?min(abs(u+13),abs(u+4)):abs(u+30);
+         const sol=ponte?0:max(0,v*-1-160)*.11,azul=ponte?1/(1+r*r*.35):1/(1+r*r*.08)+1/(1+.07*(u+12)**2+.06*(v+157)**2);
+         const k=(.78+.34*n+.33*ns),luz=glace*(ponte?p.reles>=1?1:.51:p.reles>=2?1:.58);
+         const o=(j*w+i)*4;
+         pixels[o]=21*k+glace*sol*50+azul*23*luz;
+         pixels[o+1]=32*k+glace*sol*27+azul*83*luz;
+         pixels[o+2]=48*k+glace*sol*15+azul*89*luz;
+         pixels[o+3]=248;continue;
+       }
        if(x<xE||x> -1.845||abs(zL)>15.4)continue;
        const iu=(floor(x*52)&255)+(floor(z*52)&255)*256;
        const n=granulado[iu]-.5,ns=nuvens[(floor(x*42)&255)+(floor(z*37)&255)*256];

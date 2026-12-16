@@ -2,10 +2,11 @@ import {vizinhanca} from './passantes.js';
 import {festival,folia} from './lanternas.js';
 import {desenharEstufa,portal} from './estufa.js';
 import {prisma,semente} from './prisma.js';
-import {desenharPoca,desenharMare} from './mare.js';
+import {desenharPoca} from './mare.js';
 import {asfalto} from './asfalto.js';
 import {criarAtlas} from './atlas.js';
-import {LINHA,clamp,mistura,vitrine} from './percurso.js';
+import {costa,vazante} from './vazante.js';
+import {LINHA,clamp,mistura,CAIS,PRACA,FIM} from './percurso.js';
 const {sin,cos,atan,hypot,PI,abs,min,max,floor}=Math,TAU=PI*2;
 const gelo='#58f6dd',quente='#ff994f',amarelo='#ffd995',rosa='#ff607e';
 const grad=(c,a,b,cores)=>{
@@ -44,10 +45,19 @@ function edificio(r,a,T){
  const {x,z,w,h,k,cor=ciano(k)}=T,frente=x<0?1:-1,xx=x+frente*w*.28;
  const l=z-w*.5,g=z+w*.5;
  const base=T.base??0,topo=base+h;
+ const nivel=z< -84?-3.7:base;
  if(abs(r.Z-z)>79||abs(r.X-x)>58)return;
  // Return planes with a darker exposed side. Frame edge and a roof beacon.
  const zL=r.Z<z?l:g;
- r.parede(xx,zL,x-frente*w*.5,zL,base,topo,'#101e32');
+ r.parede(xx,zL,x-frente*w*.5,zL,nivel,topo,'#101e32');
+ if(nivel<base){
+   r.parede(xx,l,xx,g,nivel,base,'#112536');
+   r.parede(xx,l,xx,g,.11,.42,'#4b766f');
+ }
+ if(z< -90&&x<0&&r.Z< -122&&r.Z<l){
+   r.fachada(x-frente*w*.5,zL,xx,zL,nivel,topo,a.longe[(k+2)%5]);
+   r.parede(xx,zL,x-frente*w*.5,zL,.18,.29,'#75cacf');
+ }
  r.parede(xx,l,xx,g,base,topo,'#152940');
  if(abs(r.X-xx)>2){
    r.fachada(xx,frente===1?g:l,xx,frente===1?l:g,base,topo,T.perto?a.torres[k%5]:a.longe[k%5]);
@@ -155,29 +165,32 @@ function canal(r,p,a,t){
      luz(f,1.1,z,1.2,quente,.68);
    }
    for(let k=0;k<4;k++)parede(s*4.9,p.z-45,s*4.9,p.z+45,-.25+k*.23,-.223+k*.23,'#6490a9');
-   if(s===1&&centro){
-     const z=-58+4*sin(t*.34);
-     leque(14,4.9+.67*sin(t),z,a.peixe[0],9.2,4.2,.85,.05*sin(t));
-     luz(14,4.92,z,12,gelo,.45,.74);
-   }
+
  }
 }
 function calcada(r,p,t,piso){
- const {solo,luz,linha,parede}=r;
+ const {luz,linha,parede}=r;
  const z=p.trem;
  const s=p.z< -56?1:0,b=-s*LINHA,esq=s?-15.1:-10.1;
+ // Interromper o trilho antes da praça; no Mercado a plataforma acaba no viaduto.
+ let solo=r.solo;
  // Clipped guideways through two stations with a lower-level city in between.
- solo(-2.22,-156,2.22,38,.001,'#121d29');
+ solo(-2.22,-143,2.22,38,.001,'#121d29');
  for(const q of [-1.13,1.13]){
-   solo(q-.19,-156,q+.19,38,.004,'#070e17');
-   solo(q-.058,-156,q+.058,38,.006,'#8499a3');
-   solo(q-.028,-156,q+.028,38,.011,'#d3e5e0');
+   solo(q-.19,-143,q+.19,38,.004,'#070e17');
+   solo(q-.058,-143,q+.058,38,.006,'#8499a3');
+   solo(q-.028,-143,q+.028,38,.011,'#d3e5e0');
  }
  for(let i=-2;i<=2;i++){
    const n=floor((p.z+3)/7)*7+7*i;
-   solo(-1.56,n,1.56,n+.13,.006,'#0c111c');
+   if(n>-143)solo(-1.56,n,1.56,n+.13,.006,'#0c111c');
  }
- if(abs(p.z-b)<52){
+ if(s&&p.z< -88){
+   r.solo(-13.4,PRACA,-3.6,CAIS,.015,'#183344');
+   r.solo(-30.4,FIM-.42,-2.6,PRACA,.015,'#182638');
+ }
+ if(abs(p.z-b)<44){
+   if(s)solo=(x,z,u,v,y,c)=>{if(v>CAIS)r.solo(x,max(z,CAIS),u,v,y,c)};
    solo(esq,b-18,-1.84,b+18,.015,s?'#2d242e':'#182939');
    piso(r,p,s);
    for(let f=esq;f< -1.9;f+=1.15)solo(f,b-18,f+.014,b+18,.019,'#050913bd');
@@ -212,7 +225,8 @@ function calcada(r,p,t,piso){
      }
    }
  }
- for(let j=1;j<=4;j++)solo(-1.59-j*.076,z-4.44-j*.1,1.59+j*.076,z+4.44+j*.1,.022,'#01061155');
+ else if(s&&p.z<CAIS)piso(r,p,s);
+ for(let j=1;j<=4;j++)r.solo(-1.59-j*.076,z-4.44-j*.1,1.59+j*.076,z+4.44+j*.1,.022,'#01061155');
 
 }
 function banca(r,a,s,b,x,t){
@@ -235,6 +249,7 @@ function banca(r,a,s,b,x,t){
    }
  }
  for(const z of [b-14.93,b+14.93]){
+   if(s&&z<b)continue;
    const en=z>b,c=en?x:-1.99,d=en?-1.99:x;
    parede(c,z,d,z,0,1,'#0d2132');
    parede(c,z,d,z,.97,1.04,co);parede(c,z,d,z,.3,.35,'#516174');
@@ -250,6 +265,7 @@ function toldo(r,a,s,b,x,t){
  const co=s?quente:gelo,frente=s?-8.4:-5.3;
  // A hanging blade is readable at eye level looking along the street.
  for(const j of [-1,1]){
+   if(s&&j<0)continue;
    const z=b+j*8.6;
    linha([[x,5.72,z],[frente,5.72,z]],'#0a1424',.22);
    for(const k of [0,3.65])linha([[frente-k,5.72,z],[frente-k,4.57,z]],'#233849',.055);
@@ -267,39 +283,6 @@ function toldo(r,a,s,b,x,t){
      if(pt){const ctx=r.ctx;ctx.fillStyle=s?'#ffe0a8':'#c4fff0';ctx.beginPath();ctx.ellipse(pt[0],pt[1],.053*pt[2],(s?.117:.066)*pt[2],0,0,TAU);ctx.fill()}
      luz(u,y,q,s?1.8:1.15,c,.83);
    }
- }
-}
-function mercado(r,p,a,s,b,x,t){
- const {luz,leque,parede,painel,linha}=r;
- if(!s)return;
- // The glass lantern at the fish market. Its reflection points back to the stalls.
- const X=vitrine.x,Z=vitrine.z;
- const br=p.revelado?gelo:amarelo;
- for(let i=0;i<20;i++){
-   const u=i*TAU/20,v=u+TAU/20;
-   const q=[X,1.96+1.41*sin(u),Z+1.41*cos(u)],q1=[X,1.96+1.41*sin(v),Z+1.41*cos(v)];
-   linha([q,q1],br,.087);if(i%3===0)luz(...q,.86,br,.72)
- }
- luz(X,1.96,Z,6.8,br,.51);
- leque(X+.08,1.9+.11*sin(t*1.5),Z,a.peixe[0],2.37,1.1,.95,-.1);
-}
-function cardume(r,p,a,t){
- if(!p.revelado||p.z> -66)return;
- const {luz,leque,linha}=r;
- const u=p.luz,L=[];
- for(let i=0;i<31;i++){
-   const v=i*8.369,tau=t*(.26+(i%4)*.024)+v,larg=1.05+1.57*(.5+sin(v)*.5);
-   const x=mistura(-14.5,-9+sin(tau)*4.2,u);
-   const y=mistura(2.0,4.25+sin(tau*1.4+v)*1.27+sin(v)*.46,u);
-   const z=mistura(vitrine.z,-114+cos(tau)*4.7+sin(v*3.1)*1.85,u);
-   L.push({x,y,z,i,s:larg,rot:sin(tau*1.4+v)*.25,d:hypot(x-r.X,z-r.Z)})
- }
- L.sort((a,b)=>b.d-a.d);
- for(const {x,y,z,i,s,rot,d} of L){
-   if(d<.7)continue;
-   const c=[gelo,amarelo,quente,'#8ccdff'][i%4];
-   luz(x,y,z,s*1.73,c,u*.27);
-   leque(x,y,z,a.peixe[i%4],s,s*.46,.89*u,rot)
  }
 }
 function chuva(r,p,t){
@@ -325,11 +308,12 @@ function torres(){
  const torres=[],r=semente(7052);
  for(const s of [-1,1])for(let k=0;k<18;k++){
    const z=38-k*10.5;
+   if(s<0&&z< -123)continue;
    torres.push({x:s*(25+r()*11),z,w:9+r()*5,h:15+r()*34,k:k+1})
  }
  for(const s of [-1,1])for(let k=0;k<13;k++){
    const z=27-k*13;
-   if((z< -16&&z>-96)||(s===1&&k%4===2))continue;
+   if((s<0&&z< -119)||(z< -16&&z>-96)||(s===1&&k%4===2))continue;
    torres.push({x:s*(s<0?(z< -56?19.5:14.6):13.5),z,w:12.9,h:14+r()*20,k,perto:true,base:s<0?3.85:-3.7})
  }
  return torres;
@@ -345,22 +329,31 @@ export function criarCidade(canvas,bonde){
    for(const b of L)if(b.dist<(eco?49:73))edificio(r,a,b);
    infraestrutura(r,p,t);
    canal(r,p,a,t);
+   // Descarte por bairro antes do custo de fachadas e ponte. Na direção
+   // oposta a praça inteira está atrás da câmera, inclua a margem de FOV.
+   const c=cos(p.yaw),u=abs(sin(p.yaw)),v=r.hW/r.F;
+   const costas=abs(p.pitch)<.49&&c<-.22&&-c>u*v+.15;
+   const proximo=p.z< -91&&(p.z< -114||!costas);
+   if(proximo)costa(r,p,a,t);
    calcada(r,p,t,piso);
+   if(proximo)vazante(r,p,a,t);
    const s=p.z< -56?1:0,b=-s*LINHA,x=s?-15.1:-10.1;
    const noCais=abs(p.z-b)<38&&(!p.interior||Math.sin(p.yaw)<.78||Math.abs(p.pitch)>.7);
-   if(noCais)pessoas.refletir(p,s,b,t);
+   const naRua=noCais||s&&!p.interior;
+   if(naRua)pessoas.refletir(p,s,b,t);
    desenharPoca(r,p,t);
    if(noCais){
      banca(r,a,s,b,x,t);
-     mercado(r,p,a,s,b,x,t);
      if(s)portal(r,p);
      toldo(r,a,s,b,x,t);
+   }
+   if(!p.interior)bonde(r,p);
+   if(naRua){
+     if(s)p.desenharRele?.(r.ctx,r,t);
      pessoas.desenhar();
-     cardume(r,p,a,t);
    }
    festival(r,p,t);
-   bonde(r,p);
-   desenharMare(r,p,a,t);
+   if(p.interior)bonde(r,p);
    if(p.festa)folia(r,p,t);else chuva(r,p,t);
    lente(r);
  }

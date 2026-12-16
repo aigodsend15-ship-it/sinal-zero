@@ -137,14 +137,13 @@ function barraca(i,mercado){
    for(let j=1;j<5;j++)anel(x,y,d-j*d*.115,j===1?k:'#26405c',1.6);
    oval(x,y,d*.32,d*.32,k);oval(x,y,2,2,tinta)
  }
- // Uma folha dobrada na oficina de Lumen reaparece no varal do Mercado,
- // rumo à abertura circular de onde o cardume ganha o céu.
+ // Luminárias de papel montadas na oficina e nas barracas da linha.
  function dobra(x,y,d,k){
    b.save();b.translate(x,y);b.rotate(-.13);b.scale(d,d);
-   forma(k,-33,0,-10,-15,27,0,-10,16);
-   forma('#fff9ddcd',-33,0,-10,-15,-3,0);
-   forma('#12263a90',-26,0,-10,16,0,0);
-   forma(k,15,0,37,-15,31,0,37,16);oval(-17,-3,2,2,tinta);b.restore()
+   forma(k,-19,0,0,-17,19,0,0,17);
+   forma('#fff9ddcd',-19,0,0,-17,3,0);
+   forma('#12263a90',0,17,3,0,19,0);
+   fio(0,17,0,25,k,2);b.restore()
  }
  fod(b,512,358,[[0,tinta],[.31,base],[.65,quente?'#ac5740':'#196279'],[.79,base],[1,tinta]]);
  for(let j=0;j<25;j++)cx(11+j*20,68,2,201,'#000b1c55');
@@ -171,17 +170,16 @@ function barraca(i,mercado){
    cx(x-9,180,18,5,tinta);fio(x,185,x,201,l,3)
  }
  if(id===0){
-   // Baleia de tubo dobrado no gabarito, ainda ligada à bancada.
+   // Oficina do letreiro da linha, com tubos sobre a bancada.
    b.save();b.shadowColor=f;b.shadowBlur=8;
-   b.beginPath();b.moveTo(126,207);b.bezierCurveTo(114,137,246,155,287,186);
-   b.quadraticCurveTo(320,207,358,171);b.quadraticCurveTo(325,171,316,143);
-   b.quadraticCurveTo(348,156,366,163);b.quadraticCurveTo(377,133,404,141);
-   b.quadraticCurveTo(401,164,370,176);b.bezierCurveTo(340,225,297,221,246,219);
-   b.quadraticCurveTo(274,239,280,245);b.quadraticCurveTo(239,247,215,222);
-   b.quadraticCurveTo(151,226,126,207);b.closePath();
-   b.fillStyle='#103454';b.fill();b.strokeStyle=f;b.lineWidth=4;b.stroke();b.restore();
-   for(let j=0;j<5;j++)fio(134+j*11,203,146+j*11,217,l,2);
-   oval(197,203,4,4,marfim);dobra(91,227,.77,ouro);
+   texto(b,'07',257,193,'bold 77px monospace',l,4,111);
+   for(const x of [140,340]){
+     for(let i=0;i<3;i++){
+       const u=x+18*i;fio(u,173,u+14,196,f,4);fio(u+14,196,u,219,l,4)
+     }
+   }
+   b.restore();
+   dobra(91,227,.77,ouro);
    for(let i=0;i<3;i++)anel(410,228,8+i*6,i===1?sol:tinta,4)
  }else if(id===1||jardim){
    for(let j=0;j<6;j++){
@@ -322,25 +320,8 @@ function placa(tipo){
  texto(b,'07',78,80,'bold 90px monospace','#112639',0,122);
  texto(b,tipo?'MERCADO':'LUMEN',456,85,'bold 104px sans-serif',co,11,564);return a;
 }
-function peixe(id){
- const a=tela(288,135),b=a.getContext('2d'),co=[gel,ouro,sol,ceu][id%4];
- b.save();b.translate(144,67);b.shadowColor=co;b.shadowBlur=14;
- b.fillStyle=co+'af';b.strokeStyle=co;b.lineWidth=2;
- b.beginPath();b.moveTo(-65,0);b.quadraticCurveTo(-122,-32,-125,-43);b.lineTo(-106,0);
- b.lineTo(-125,47);b.lineTo(-65,0);b.fill();
- b.beginPath();b.moveTo(-91,0);b.bezierCurveTo(-26,-7,-1,-79,115,-1);
- b.bezierCurveTo(38,41,-11,21,-91,0);b.closePath();b.fill();b.stroke();
- b.beginPath();b.moveTo(25,-21);b.lineTo(-19,-46);b.lineTo(-35,-16);b.lineTo(27,-13);b.fill();
- b.beginPath();b.moveTo(40,15);b.lineTo(-1,44);b.lineTo(15,6);b.fill();
- b.shadowBlur=0;for(let j=-52;j<56;j+=10){
-   const t=Math.sin((j+64)/135*Math.PI)*17+3;
-   b.beginPath();b.moveTo(j,-t);b.quadraticCurveTo(j-17,0,j,t);b.strokeStyle='#f8ffff91';b.stroke();
- }
- b.fillStyle='#fbffff';b.beginPath();b.arc(78,-6,4,0,7);b.fill();b.restore();return a;
-}
 export function criarAtlas(){
  const serie=(n,f)=>Array.from({length:n},(_,i)=>f(i));
  return {ceu:panorama(),torres:serie(5,i=>predio(i,true)),longe:serie(5,i=>predio(i,false)),
-   lojas:[serie(5,i=>barraca(i,false)),serie(5,i=>barraca(i,true))],placas:[placa(0),placa(1)],
-   peixe:serie(4,peixe)};
+   lojas:[serie(5,i=>barraca(i,false)),serie(5,i=>barraca(i,true))],placas:[placa(0),placa(1)]};
 }

@@ -1,6 +1,6 @@
 // Caminhar por toque. Só produz os mesmos dois eixos do controle manual:
 // a câmera continua livre e o percurso continua dono das colisões e do passo.
-import {LINHA,ORLA,clamp,maxX} from './percurso.js';
+import {clamp,pisoLivre,travessia} from './percurso.js';
 const {hypot,sin,cos,atan2,acos,abs,min,max}=Math;
 const zero=Object.freeze([0,0]);
 const piso=p=>p.modo==='estufa'?.01:p.modo==='cabine'?.126:.015;
@@ -8,7 +8,7 @@ const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z);
 
 function permitido(p,x,z){
  // Pisos disjuntos: um toque nunca embarca, desembarca ou atravessa o vidro.
- if(p.modo==='rua')return x>=maxX(p.estacao)&&x<=-2.02&&abs(z+p.estacao*LINHA)<=ORLA;
+ if(p.modo==='rua')return pisoLivre(p.estacao,x,z);
  if(p.modo==='cabine')return abs(x)<=1.18&&abs(z-p.trem)<=3.45;
  if(p.modo==='estufa'){
    const d=hypot(x,z);
@@ -70,9 +70,13 @@ function caminho(p,q){
  // O vão do bonde é mais estreito que o corredor. Primeiro terminar o
  // passo para dentro do piso atual, sem disparar a troca de ambiente.
  if(abs(q.z-p.trem)>.89){
-   if(p.modo==='rua'&&p.x> -2.02)return [{x:-2.11,z:p.z},q];
+   if(p.modo==='rua'&&p.x> -2.02){
+     const soleira={x:-2.11,z:p.z,estacao:p.estacao};
+     return [soleira,...travessia(soleira,q)];
+   }
    if(p.modo==='cabine'&&p.x< -1.19)return [{x:-1.10,z:p.z},q];
  }
+ if(p.modo==='rua')return travessia(p,q);
  if(p.modo!=='estufa'||raio(p,q)>=2.47)return [q];
  // Duas tangentes e o arco mais curto em volta da água. Mesmo as cordas
  // entre pontos do arco ficam além da colisão (2,63*cos(0,16) > 2,42).
@@ -93,7 +97,7 @@ function caminho(p,q){
 }
 
 export function criarNavegacao(p){
- let via=null,i=0,modo,estacao,melhor,parado,tempo;
+ let via=null,i=0,modo,estacao,melhor,parado,tempo,limite;
  function cancelar(){via=null}
  function ativa(){
    if(via&&(modo!==p.modo||estacao!==p.estacao))cancelar();
@@ -102,8 +106,14 @@ export function criarNavegacao(p){
  function tocar(r,x,y){
    cancelar();
    const q=alvo(r,p,x,y);
-   if(!q||dist(p,q)<.15)return false;
+   return !!q&&ir(q.x,q.z);
+ }
+ function ir(x,z){
+   cancelar();
+   const q={x,z};
+   if(!permitido(p,x,z)||dist(p,q)<.15)return false;
    via=caminho(p,q);i=0;modo=p.modo;estacao=p.estacao;
+   limite=13+dist(p,q)/3.75;
    melhor=Infinity;parado=tempo=0;
    return true;
  }
@@ -118,7 +128,7 @@ export function criarNavegacao(p){
    const q=via[i],d=dist(p,q);
    if(d<melhor-.002){melhor=d;parado=0}else parado+=dt;
    tempo+=dt;
-   if(!Number.isFinite(d)||parado>.55||tempo>13){cancelar();return zero}
+   if(!Number.isFinite(d)||parado>.55||tempo>limite){cancelar();return zero}
    const passo=(p.interior?2.45:3.75)*dt;
    const freio=i===via.length-1?.15+d*1.26:1;
    const k=min(1,.2+tempo*4.3,freio,d/passo)/d;
@@ -155,5 +165,5 @@ export function criarNavegacao(p){
    }
    c.restore();
  }
- return {tocar,eixos,cancelar,ativa,desenhar};
+ return {tocar,ir,proximo:()=>ativa()?via[i]:null,eixos,cancelar,ativa,desenhar};
 }

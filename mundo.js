@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id);
- const lookKey='lumen.atelie.visual.1',nightKey='lumen.noite.v1';
+ const lookKey='lumen.atelie.visual.1',nightKey='lumen.noite.v2';
  const options={style:['mare','flor'],palette:['agua','rosa','ambar','lilas'],emblem:['onda','flor','lua']};
  const labels={mare:'Maré alta',flor:'Flor de vidro',agua:'Água',rosa:'Rosa',ambar:'Âmbar',lilas:'Lilás',onda:'Onda',lua:'Lua'};
  function read(key){try{return localStorage.getItem(key)}catch{return null}}
@@ -29,13 +29,13 @@
   }catch{} // Text and editor link work even if artwork couldn't be loaded.
  }
  function render(){
-  const raw=read(nightKey),night=/^[0-7]$/.test(raw)?Number(raw):0;
+  const raw=read(nightKey),old=read('lumen.noite.v1'),night=/^[0-7]$/.test(raw)?Number(raw):(/^[0-7]$/.test(old)?Number(old)&4:0);
   const marks=[...$('memorias').children];
-  const names=['Lumen · baleia','Mercado · cardume','Estufa · flor'];
+  const names=['Mercado · chegada','Vazante · rede de sinais','Estufa · flor'];
   marks.forEach((el,i)=>{const yes=!!(night&(1<<i));el.classList.toggle('visto',yes);el.textContent=names[i]+(yes?(i===1?' · encontrado':' · encontrada'):'')});
   const n=marks.filter((_,i)=>night&(1<<i)).length;
   $('progresso').textContent=n?'Encontros · '+n+' de 3':'Lumen · Linha 07';
-  $('pista').textContent=!n?'Na Rua Lumen, toque na poça azul. Três encontros acendem a cidade.':!(night&1)?'Ainda falta um encontro na chuva. Toque na poça azul de Lumen.':!(night&2)?'Pegue a linha 07. No Mercado, solte o cardume de luz.':!(night&4)?'No Mercado, entre na Estufa Celeste. Toque na copa da árvore.':'As lanternas estão acesas. Volte à Rua Lumen e olhe para o céu.';
+  $('pista').textContent=!(night&1)?'Pegue a Linha 07. Do Mercado, siga a passarela até a Praça da Vazante e o Mirante do Canal.':!(night&2)?'Siga pela passarela do Mercado e procure os três relés da rede.':!(night&4)?'A rede da Vazante está ligada. Se quiser, faça a árvore da Estufa florescer.':'A rede está ligada. Você pode voltar à Vazante ou testar seu tempo na Rota 07.';
   showLook();
  }
  function open(id){

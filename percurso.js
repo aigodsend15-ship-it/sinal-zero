@@ -9,27 +9,53 @@ const ang = (p,x,z)=>Math.atan2(x-p.x,p.z-z);
 const alt = (p,x,y,z)=>Math.atan2(y-1.64,h(x-p.x,z-p.z));
 export const maxX = estacao=>estacao ? -14.45 : -9.45;
 export const nomes = ['Lumen','Mercado'];
-export const vitrine = {x:-14.8,z:-LINHA-2.65,y:1.96};
+// O piso une três retângulos. A mesma abertura rege controle analógico,
+// caminhos por toque e o embarque assistido. Não há teleporte no viaduto.
+export const CAIS=-LINHA-ORLA, PRACA=-146, FIM=-170;
+const ESQ=-13, DIR=-4;
+const esq=z=>z>=CAIS?-14.45:z<=PRACA?-30:ESQ;
+const dir=z=>z>=CAIS?-2.02:z<=PRACA?-3:DIR;
+export function pisoLivre(s,x,z){
+ return s?z>=FIM&&z<=-LINHA+ORLA&&x>=esq(z)&&x<=dir(z)
+         :Math.abs(z)<=ORLA&&x>=maxX(0)&&x<=-2.02;
+}
+export function travessia(p,q){
+ if(!p.estacao||Math.max(p.z,q.z)<=PRACA||Math.min(p.z,q.z)>=CAIS||p.z===q.z)return [q];
+ const via=[];
+ for(const z of (p.z>q.z?[CAIS,PRACA]:[PRACA,CAIS])){
+   if((z-p.z)*(z-q.z)>0)continue;
+   // Atravessa a boca pelo ponto mais próximo da reta. A pequena folga
+   // mantém ambos os pés dentro da ponte mesmo em quadros de 130 ms.
+   const a=via.at(-1)||p;
+   const x=mistura(a.x,q.x,(z-a.z)/(q.z-a.z));
+   if(x<ESQ+.15||x>DIR-.15)via.push({x:clamp(x,ESQ+.35,DIR-.35),z:z+(z===CAIS?.18:-.18)});
+ }
+ return [...via,q];
+}
+const inicio={x:-8,z:-133,y:1.63},meio={x:-8,z:-151,y:1.63},fim={x:-26,z:-162,y:1.63};
 export function criarPercurso(som={},reduzido=false){
  const p={flor:0,pulso:-20,estufa:null,x:-5.37,z:6,yaw:.495,pitch:.042,passo:0,vel:0,
    trem:0,porta:1,estacao:0,modo:'rua',interior:false,acao:'',alvo:'',
-   viagem:0,marcha:0,revelado:false,luz:0,reduzido,t:0,entrada:false,
+   viagem:0,marcha:0,reles:0,luz:0,reduzido,t:0,entrada:false,
    olha:false,andou:false,chegou:false};
  let trilha=[],fase=0,ultima=0,linhaOrigem=0,efeito=null,pe=0,enquadrar=null,duracao=0;
- const zBase=()=>-p.estacao*LINHA;
  function foco(){
    if(p.modo==='estufa')return {x:0,y:3,z:0};
    if(p.modo==='cabine')return {x:-1.8,z:p.trem,y:1.7};
-   if(p.estacao&&!p.revelado&&p.modo==='rua'&&(p.x< -3.56||Math.abs(p.z-p.trem)>1.1))return vitrine;
+   if(p.estacao&&p.modo==='rua'&&(p.x< -3.56||Math.abs(p.z-p.trem)>1.1)){
+     if(p.z>=CAIS)return inicio;
+     if(p.z>PRACA)return p.reles?meio:inicio;
+     return p.reles>=2?fim:meio;
+   }
    return {x:-1.72,z:p.trem,y:1.75};
  }
  function texto(){
-   p.alvo=foco()===vitrine?'cardume':'bonde';
+   p.alvo=p.estacao&&p.modo==='rua'&&(p.x< -3.56||Math.abs(p.z-p.trem)>1.1)?'rota':'bonde';
    const dist=h(p.x-EIXO,p.z-p.trem);
    switch(p.modo){
     case 'estufa':p.alvo='arvore';p.acao=p.flor?'Chamar pétalas':'Fazer florescer';break;
     case 'rua':
-      p.acao=p.alvo==='cardume'?'Soltar cardume':dist>8?'Voltar ao bonde':'Entrar no bonde';break;
+      p.acao=p.alvo==='rota'?'Rota 07':dist>8?'Voltar ao bonde':'Entrar no bonde';break;
     case 'cabine':
       p.acao=p.chegou?'Descer '+(p.estacao?'no Mercado':'em Lumen'):(p.estacao?'Ir a Lumen':'Ir ao Mercado');break;
     case 'viagem':p.acao='';break;
@@ -62,18 +88,12 @@ export function criarPercurso(som={},reduzido=false){
    iniciar('sair',()=>{p.modo='rua';p.chegou=false;p.interior=false;evento('board')});
    if(Math.abs(p.z-p.trem)>.65)mova(-.68,p.trem,-pi/2,.015);
    mova(-2.35,p.trem,-pi/2,.01,.84);
-   mova(-4.5,p.trem,p.estacao?-1.245:-1.6,.12,.78);
+   mova(p.estacao?-6.2:-4.5,p.trem,p.estacao?-.115:-1.6,p.estacao?.048:.12,p.estacao?1.16:.78);
  }
  function chamar(){
    iniciar('encontrar',()=>{p.modo='rua'});
-   if(p.x< -6.1)mova(-5.7,p.z,ang(p,EIXO,p.trem));
-   mova(-5.2,p.trem+(p.z>p.trem?3:-3),p.z>p.trem?.85:pi-.85,.03);
- }
- function acender(){
-   const a=vitrine;
-   iniciar('soltar',()=>{p.modo='rua';p.revelado=true;evento('sinal')});
-   mova(-8.63,a.z+1,-1.31,.25);
-   mova(-8.63,a.z+1,-1.31,.445,.42);
+   const q={x:p.estacao?-3.28:-5.2,z:p.estacao?p.trem:p.trem+(p.z>p.trem?3:-3)};
+   for(const v of travessia(p,q))mova(v.x,v.z,p.estacao?pi/2:p.z>p.trem?.85:pi-.85,.03);
  }
  function partir(){
    if(Math.abs(p.x+.1)>.85||Math.abs(p.z-p.trem)>1){
@@ -108,7 +128,7 @@ export function criarPercurso(som={},reduzido=false){
    }
    if(p.modo==='rua'){
      const alvo=secundaria?'bonde':p.alvo;
-     if(alvo==='cardume')acender();
+     if(alvo==='rota')recentrar();
      else if(h(p.x-EIXO,p.z-p.trem)>8)chamar();else embarcar();
    }else if(p.modo==='cabine'){
      if(p.chegou!==secundaria)desembarcar();else partir();
@@ -132,7 +152,14 @@ export function criarPercurso(som={},reduzido=false){
      else if(x< EIXO){p.interior=false;p.chegou=false;p.modo='rua';evento('board')}
      x=Math.min(x,1.18);z=clamp(z,p.trem-3.45,p.trem+3.45);
    }else{
-     x=Math.max(x,maxX(p.estacao));z=clamp(z,zBase()-ORLA,zBase()+ORLA);
+     if(p.estacao){
+       // A componente tangente desliza ao longo do guarda-corpo.
+       x=clamp(x,esq(p.z),p.z>=CAIS?1:dir(p.z));
+       if(x<ESQ||x>DIR)z=p.z<=PRACA?Math.min(z,PRACA):Math.max(z,CAIS);
+       z=clamp(z,FIM,-LINHA+ORLA);
+     }else{
+       x=Math.max(x,maxX(0));z=clamp(z,-ORLA,ORLA);
+     }
      if(!abertura)x=Math.min(x,-2.02);
      else if(x>EIXO)embarcou();
    }
@@ -156,7 +183,7 @@ export function criarPercurso(som={},reduzido=false){
  }
  function atualizar(dt,frente=0,lado=0,manual=false){
    dt=clamp(dt,0,.13);p.t+=dt;
-   if(p.revelado)p.luz=Math.min(1,p.luz+dt*.62);
+   if(p.reles>=3)p.luz=Math.min(1,p.luz+dt*.62);
    if(p.modo==='viagem')avancar(dt);
    const antesX=p.x,antesZ=p.z,corte=trilha.length&&p.reduzido;
    if(trilha.length){
@@ -194,7 +221,6 @@ export function criarPercurso(som={},reduzido=false){
    p.vel+=(clamp(d/Math.max(.00001,dt*3.6),0,1)-p.vel)*(1-Math.exp(-10*dt));
    const atual=Math.floor(p.passo/pi);
    if(atual!==pe){pe=atual;evento('step',p.interior?.36:.68,pe%2?.14:-.14)}
-   if(p.modo!=='rua'&&p.mare)p.mare=null;
    texto();
  }
  function olhar(dx,dy){
