@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07101f">
 <title>Lumen · Sinal Zero</title>
-<link rel="stylesheet" href="./mirante.css?v=80ea9de2e00274">
+<link rel="stylesheet" href="./mirante-toque.css?v=e918b706faba51">
 <link rel="stylesheet" href="./drone-lumen.css?v=80ea9de2e00274">
 </head><body>
 <canvas id="mundo" tabindex="0" aria-label="Lumen, do Mirante à Serra Alta. Toque no chão para andar, arraste para olhar ou use o menu de destinos."></canvas>
@@ -22,11 +22,11 @@
    <span id="alvo"></span><span id="metros"></span>
    <button id="parar" aria-label="Parar de andar" title="Parar de andar (Esc)" aria-keyshortcuts="Escape" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
  </div>
- <div id="dica"><span class="pc">WASD para andar · arraste para olhar · M para mouse livre</span><span class="cel">Toque no chão para andar · arraste para olhar</span></div>
+ <div id="dica"><span class="pc">WASD para andar · arraste para olhar · M para mouse livre</span><span class="cel">Mova no canto esquerdo · toque no chão para ir · arraste para olhar</span></div>
  <div id="instrucoes" role="status" hidden><span class="pc"></span><span class="cel"></span></div>
  <div id="aviso" role="status"></div>
  <div id="mira" hidden></div>
- <div id="andar" aria-label="Controle de movimento"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M45 13 50 9 55 13 M45 87 50 91 55 87 M13 45 9 50 13 55 M87 45 91 50 87 55"/></svg><span id="polegar"></span></div>
+ <div id="andar" aria-label="Controle de movimento"><span id="base-polegar" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M45 13 50 9 55 13 M45 87 50 91 55 87 M13 45 9 50 13 55 M87 45 91 50 87 55"/></svg><span id="polegar"></span></span></div>
  <aside id="acoes" aria-label="Ações próximas">
    <div id="prova" hidden><span id="prova-situacao" role="status"></span><span id="prova-relogio" aria-hidden="true"></span><button id="cancelar-prova" type="button">Cancelar</button></div>
    <button id="via-rapida" hidden>Pular viagem</button>
@@ -116,5 +116,5 @@
  <button id="caldo">Caldo de abóbora<span>Com gengibre e cebolinha</span></button>
  <button id="fechar-menu">Voltar ao passeio</button>
 </dialog>
-<script type="module" src="./mirante.js?v=80ea9de2e00274"></script>
+<script type="module" src="./mirante-toque.js?v=e918b706faba51"></script>
 </body></html>
