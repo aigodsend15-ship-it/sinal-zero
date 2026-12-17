@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c1220">
 <title>Garagem Âmbar · Sinal Zero</title>
-<link rel="stylesheet" href="./garagem.css?v=80ea9de2e00274">
-<script type="module" src="./garagem.js?v=80ea9de2e00274"></script>
+<link rel="stylesheet" href="./garagem-livre.css?v=e3ff16ff954baa">
+<script type="module" src="./garagem-livre.js?v=e3ff16ff954baa"></script>
 </head>
 <body>
 <header>
@@ -23,12 +23,12 @@
   </div>
   <button id="guardar" hidden type="button">Ir a pé</button>
  </div>
- <p class="intro">Escolha um veículo sem trocar o acessório da Feira. Na volta ao bairro, toque em <b>Montar</b>.</p>
- <p id="alerta" role="alert" hidden>Não foi possível salvar. Nesta tela você pode testar a seleção, mas as mudanças não vão para o bairro.</p>
+ <p class="intro">Experimente qualquer veículo grátis durante a beta. A escolha não gasta créditos nem muda seu visual. Volte a Âmbar nesta aba e toque em <b>Montar</b>.</p>
+ <p id="alerta" role="alert" hidden>O navegador não salvou a sessão. A escolha vale só nesta tela e não passa para o bairro.</p>
  <noscript>Ative o JavaScript para ver seus créditos e escolher um veículo.</noscript>
  <section class="vitrine" aria-label="Veículos">
   <article id="box-pulso">
-   <div class="etiqueta"><span>Bicicleta elétrica</span><b id="preco-pulso">20 créditos</b></div>
+   <div class="etiqueta"><span>Bicicleta elétrica</span><b id="preco-pulso">Beta grátis</b></div>
    <svg class="arte" viewBox="0 0 320 152" aria-hidden="true">
     <defs>
      <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#9bfff3"/><stop offset=".4" stop-color="#39d4c0"/><stop offset="1" stop-color="#106678"/></linearGradient>
@@ -66,10 +66,10 @@
     </g>
    </svg>
    <h2>Pulso</h2>
-   <button type="button" id="pulso" disabled>20 créditos</button>
+   <button type="button" id="pulso" disabled>Experimentar grátis</button>
   </article>
   <article id="box-nimbus">
-   <div class="etiqueta"><span>Scooter</span><b id="preco-nimbus">30 créditos</b></div>
+   <div class="etiqueta"><span>Scooter</span><b id="preco-nimbus">Beta grátis</b></div>
    <svg class="arte" viewBox="0 0 320 152" aria-hidden="true">
     <defs>
      <linearGradient id="tinta" x2=".1" y2="1"><stop stop-color="#ffcc86"/><stop offset=".32" stop-color="#ff9656"/><stop offset=".74" stop-color="#de553b"/><stop offset="1" stop-color="#9d3031"/></linearGradient>
@@ -108,10 +108,10 @@
     </g>
    </svg>
    <h2>Nimbus</h2>
-   <button type="button" id="nimbus" disabled>30 créditos</button>
+   <button type="button" id="nimbus" disabled>Experimentar grátis</button>
   </article>
   <article id="box-volta">
-   <div class="etiqueta"><span>Moto elétrica</span><b id="preco-volta">Grátis</b></div>
+   <div class="etiqueta"><span>Moto elétrica</span><b id="preco-volta">Beta grátis</b></div>
    <svg class="arte" viewBox="0 0 320 152" aria-hidden="true">
     <ellipse cx="160" cy="132" rx="133" ry="8" fill="#060a1b" opacity=".75"/>
     <g stroke="#101225" stroke-width="10" fill="#595c79">
@@ -136,7 +136,7 @@
     </g>
    </svg>
    <h2>Volta</h2>
-   <button type="button" id="volta" disabled>Selecionar</button>
+   <button type="button" id="volta" disabled>Experimentar grátis</button>
   </article>
  </section>
  <div class="selecao">
@@ -164,7 +164,7 @@
    <li><a href="./mirante.html">Visitar a cobertura do Mirante</a><b id="vista">+25</b></li>
   </ul>
  </section>
- <footer>Créditos de teste, sem valor real. Saldo, veículos e recorde ficam neste navegador, mesmo se você trocar de apelido.</footer>
+ <footer>Créditos de teste sem valor real. Experimentar não altera o saldo, o recorde nem os itens que você já tinha.</footer>
 </main>
 </body>
 </html>
