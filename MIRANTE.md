@@ -1,6 +1,7 @@
 # SINAL ZERO · Mirante Zero
 
 **[Entrar no Mirante](https://sinal-zero-beta.megasi-7439.chatgpt.site/)**  
+[Jogar Horizonte solo no GitHub Pages](https://aigodsend15-ship-it.github.io/sinal-zero/beta/)  
 [Continuar explorando a Rota 07 solo](https://aigodsend15-ship-it.github.io/sinal-zero/)
 
 O Mirante é uma cobertura compartilhada de Lumen. Entre pelo apelido, escolha o traje
@@ -26,6 +27,24 @@ modo leve e movimento reduzido. O som é opcional.
 A presença de convidados continua limitada à praça do Mirante. O trem, a ponte
 e Âmbar são locais; esta versão não sincroniza passageiros, corrida ou inventário
 entre aparelhos. As rotas panorâmicas antigas continuam no menu.
+
+## Horizonte · de Âmbar a Serra Alta
+
+Em **Destinos**, procure **Trem-bala**. Embarque em Âmbar para percorrer cerca de
+3 km em simulação contínua, em ambas as direções. Em velocidade normal, são
+52 s de linha (fora embarque e desembarque), com pico simulado de 288 km/h.
+É uma viagem em escala de jogo, não um simulador ferroviário. Ande pelo vagão em primeira ou
+terceira pessoa. Você também pode pular a viagem quando quiser. Há terra, costa
+e serra ao longo da linha, geradas no navegador sem baixar um mapa de quilômetros.
+Em Serra Alta, continue a pé até o Ipê do Vento, o bosque de araucárias e a
+Varanda do Vale. Faça uma pausa no Forno da Serra. A paisagem visível se
+estende além da área jogável. Em Lumen, o drone permite escolher entre
+cinco paradas e pairar com a câmera livre. A moto elétrica Volta fica de graça
+na Garagem, dentro da economia fictícia de teste.
+
+O GitHub Pages tem a experiência sem rede de jogadores, não uma página de
+redirecionamento. A edição hospedada separadamente mantém a presença no Mirante.
+O progresso de uma não migra para a outra. [Matemática e referências](./MATEMATICA-DEZ-2026.md).
 
 ## Teleférico de Lumen
 
@@ -54,7 +73,7 @@ de privacidade e não apaga a carteira local.
 
 [Baixar mirante-fonte.zip](./mirante-fonte.zip). O cliente usa Canvas e JavaScript,
 sem dependências de runtime do npm; a presença usa um Worker e D1 separados.
-GitHub Pages hospeda a versão solo, não o Worker. O pacote não inclui modelo
+GitHub Pages hospeda a versão solo em `beta/`, não o Worker. O pacote não inclui modelo
 de áudio, chaves de acesso, dados de visitantes ou a identidade da hospedagem.
 
 
@@ -84,3 +103,6 @@ node worker/check.mjs
 
 Não faça isso no checkout de um Site existente: preserve o manifesto dele.
 O teste usa SQLite descartável e não acessa o banco público.
+
+Para montar a edição sem servidor a partir do ZIP, use `node pages/build.mjs public beta`
+e `node pages/check.mjs beta`; os scripts estão no próprio pacote.

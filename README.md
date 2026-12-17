@@ -1,9 +1,14 @@
 # SINAL ZERO
 
+- **[Jogar Horizonte · beta solo no GitHub Pages](https://aigodsend15-ship-it.github.io/sinal-zero/beta/)**
 - **[Explorar sozinho · Rota 07](https://aigodsend15-ship-it.github.io/sinal-zero/)**
 - **[Entrar com amigos · Mirante Zero beta](https://sinal-zero-beta.megasi-7439.chatgpt.site/)**
 
 A beta do Mirante é grátis e só pede apelido. Seus créditos e itens ficam neste navegador. No mapa **Destinos**, siga até a estação: passeie pelo vagão em movimento e desça em Âmbar sem trocar de página. A ponte permite fazer o mesmo percurso a pé. A praça do Mirante é compartilhada; a travessia e Âmbar são exploradas no modo solo. [Saiba como funciona a beta](./MIRANTE.md).
+
+## Horizonte · viagem a Serra Alta
+
+O Trem-bala parte de Âmbar para Serra Alta. Pela janela dá pra ver a costa e a serra mudarem ao longo da linha. A versão do GitHub Pages roda sem conta e sem vizinhos; para ver convidados, entre pela edição do Mirante acima. [Leia a pesquisa de matemática e design](./MATEMATICA-DEZ-2026.md).
 
 ## Rota 07 · modo solo
 
@@ -21,4 +26,4 @@ O teste é grátis, sem cadastro, pagamentos ou ranking online. O progresso e o 
 
 Use `python3 -m http.server 8000` nesta pasta e abra `http://localhost:8000/`.
 
-A pasta principal é o jogo solo, hospedado no GitHub Pages. O pacote-fonte da beta fica em [mirante-fonte.zip](./mirante-fonte.zip); o servidor de presença do Mirante roda em outra hospedagem. Este repositório não contém dados de jogadores ou credenciais.
+A raiz é a Rota 07. A pasta `beta/` é a edição mais nova, jogável também no GitHub Pages. O pacote-fonte da beta fica em [mirante-fonte.zip](./mirante-fonte.zip); o servidor de presença do Mirante roda em outra hospedagem. Este repositório não contém dados de jogadores ou credenciais.
