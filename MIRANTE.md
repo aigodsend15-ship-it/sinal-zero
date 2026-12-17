@@ -9,12 +9,23 @@ quem estiver no Mirante vê o traje-base, o nick e a posição. Visite a Sala Ha
 exploração por efeitos cosméticos; não há dinheiro real, senha nem obrigação de comprar.
 Ninguém perde o acesso por causa da janela inicial de 48 horas.
 
-## Expresso 07 · Estação Âmbar
+## Lumen sem trocar de tela
 
-No Mirante, abra **Destinos** e escolha o Expresso, ou caminhe até a plataforma.
-Você pode olhar pela janela durante a travessia ou pular o trajeto. Na Estação Âmbar
-a exploração é solo, com opção de voltar de trem ou direto à praça compartilhada.
-O som é opcional. A rota curta oferece modo de movimento reduzido.
+O Mirante e a Estação Âmbar agora fazem parte do mesmo mapa. Abra **Destinos → Trem**
+para caminhar até a plataforma. Escolha **Embarcar · Expresso 07**, mova-se pelo corredor do vagão e alterne
+primeira e terceira pessoa no botão de câmera (V no PC). O piso do trem leva o
+avatar junto com ele, independentemente dos passos. Desça à estação quando o trem parar
+e continue andando. Dá para voltar pelo mesmo caminho, atravessar a **Ponte do Pulso**
+a pé ou experimentar o **Drone** de passageiros. Não há troca de página nesses percursos.
+A Feira e a Garagem têm atendimento no próprio mapa, com a mesma carteira de teste.
+
+No PC, use WASD para andar e M se preferir olhar sem arrastar. No celular, use o
+controle de toque e arraste para olhar. O menu Destinos inclui opções de câmera,
+modo leve e movimento reduzido. O som é opcional.
+
+A presença de convidados continua limitada à praça do Mirante. O trem, a ponte
+e Âmbar são locais; esta versão não sincroniza passageiros, corrida ou inventário
+entre aparelhos. As rotas panorâmicas antigas continuam no menu.
 
 ## Teleférico de Lumen
 
@@ -58,3 +69,18 @@ de áudio, chaves de acesso, dados de visitantes ou a identidade da hospedagem.
   pelo autor, foi referência de sons em camadas; a implementação e sons de Lumen
   são originais. O catálogo da [Anthropic](https://www.anthropic.com/claude/fable)
   confirma 5.2; as alegações públicas sobre um Fable Next não confirmam “5.5”.
+
+### Verificar o código sem sua conta de hospedagem
+
+Extraia o ZIP e confira `sha256sum -c SHA256SUMS`. Para fazer o teste local do
+Worker com Node 24, use apenas um manifesto de teste, que não publica nada:
+
+```sh
+mkdir -p .openai
+printf '%s\n' '{"project_id":"local-test-only","d1":"DB"}' > .openai/hosting.json
+node worker/build.mjs
+node worker/check.mjs
+```
+
+Não faça isso no checkout de um Site existente: preserve o manifesto dele.
+O teste usa SQLite descartável e não acessa o banco público.

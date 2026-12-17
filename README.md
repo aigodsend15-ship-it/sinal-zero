@@ -3,7 +3,7 @@
 - **[Explorar sozinho · Rota 07](https://aigodsend15-ship-it.github.io/sinal-zero/)**
 - **[Entrar com amigos · Mirante Zero beta](https://sinal-zero-beta.megasi-7439.chatgpt.site/)**
 
-A beta do Mirante é grátis e só pede apelido. Seus créditos e itens ficam neste navegador. O Expresso 07 e o Teleférico de Lumen ligam a praça à Estação Âmbar, que é explorada no modo solo, com garagem, veículos e corrida a pé. [Saiba como funciona a beta](./MIRANTE.md).
+A beta do Mirante é grátis e só pede apelido. Seus créditos e itens ficam neste navegador. No mapa **Destinos**, siga até a estação: passeie pelo vagão em movimento e desça em Âmbar sem trocar de página. A ponte permite fazer o mesmo percurso a pé. A praça do Mirante é compartilhada; a travessia e Âmbar são exploradas no modo solo. [Saiba como funciona a beta](./MIRANTE.md).
 
 ## Rota 07 · modo solo
 
