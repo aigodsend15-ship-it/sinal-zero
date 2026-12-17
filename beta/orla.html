@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07101f">
+<title>Torre Orla · Sinal Zero</title>
+<link rel="stylesheet" href="./orla.css?v=84c519bd758b42">
+<link rel="stylesheet" href="./drone-lumen.css?v=80ea9de2e00274">
+<link rel="stylesheet" href="./vertical.css?v=84c519bd758b42">
+<link rel="stylesheet" href="./vivencia.css?v=84c519bd758b42">
+</head><body>
+<canvas id="mundo" tabindex="0" aria-label="Lumen, do Mirante à Serra Alta. Toque no chão para andar, arraste para olhar ou use o menu de destinos."></canvas>
+<main id="hud">
+ <header>
+  <div class="marca"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 2 36 19 19 36 2 19Z M19 9 29 19 19 29 9 19Z"/><path d="M4 30 34 8"/></svg><div><small>SINAL ZERO</small><strong id="zona">Mirante Zero</strong></div></div>
+  <section>
+   <button id="mouse" aria-keyshortcuts="m" aria-pressed="false" title="Mouse livre (M)" aria-label="Olhar sem arrastar"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 5v5"/></svg><span>Mouse livre</span></button>
+   <button id="camera" title="Alternar câmera (V)" aria-keyshortcuts="v" aria-label="Visão em primeira pessoa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6"/><circle cx="12" cy="12" r="4"/></svg></button>
+   <button id="som" title="Ativar som" aria-label="Ativar som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  </section>
+ </header>
+ <div class="status"><span id="ritmo" hidden></span><svg id="pessoas" viewBox="0 0 21 19"><circle cx="7" cy="6" r="3"/><path d="M1 16c0-7 12-7 12 0M13 3q5 3 0 6m2 2q4 1 4 5"/></svg><span id="online" role="status">Modo solo</span></div>
+ <div id="guia" hidden>
+   <svg id="rumo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 16 4 21Z"/></svg>
+   <span id="alvo"></span><span id="metros"></span>
+   <button id="parar" aria-label="Parar de andar" title="Parar de andar (Esc)" aria-keyshortcuts="Escape" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+ </div>
+ <div id="dica"><span class="pc">WASD para andar · arraste para olhar · M para mouse livre</span><span class="cel">Mova no canto esquerdo · toque no chão para ir · arraste para olhar</span></div>
+ <div id="instrucoes" role="status" hidden><span class="pc"></span><span class="cel"></span></div>
+ <div id="aviso" role="status"></div>
+ <div id="mira" hidden></div>
+ <div id="andar" aria-label="Controle de movimento"><span id="base-polegar" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M45 13 50 9 55 13 M45 87 50 91 55 87 M13 45 9 50 13 55 M87 45 91 50 87 55"/></svg><span id="polegar"></span></span></div>
+ <aside id="acoes" aria-label="Ações próximas">
+   <div id="prova" hidden><span id="prova-situacao" role="status"></span><span id="prova-relogio" aria-hidden="true"></span><button id="cancelar-prova" type="button">Cancelar</button></div>
+   <button id="via-rapida" hidden>Pular viagem</button>
+   <button id="mesa" aria-keyshortcuts="e" hidden>Ver cardápio</button>
+   <button id="conversa" hidden>Conversar</button>
+   <a id="garagem-porta" href="./garagem.html" hidden>Abrir garagem</a>
+   <a id="feira" href="./lojas-beta.html" hidden>Visitar a feira</a>
+   <button id="montar" hidden>Montar</button>
+   <button id="viagem" aria-keyshortcuts="e">Ir ao trem</button>
+   <div id="vida-ferramentas" role="group" aria-label="Explorar e interagir">
+     <button id="sentar-vivo" aria-keyshortcuts="e" hidden>Sentar</button>
+     <button id="impulso-vivo" aria-keyshortcuts="Space" hidden>Passo</button>
+     <button id="pulso-vivo" aria-keyshortcuts="f" hidden>Pulso</button>
+   </div>
+ </aside>
+ <footer>
+  <div class="identidade"><small>CONVIDADO</small><b id="nick"></b></div>
+  <div class="footer-acoes">
+  <button id="ritmo-vivo" aria-pressed="false" aria-keyshortcuts="Shift" hidden>Correr</button>
+  <button id="rotas" aria-haspopup="dialog" aria-keyshortcuts="t" title="Destinos (T)"><svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Destinos</button>
+  </div>
+ </footer>
+</main>
+<dialog id="mapa" aria-labelledby="titulo">
+ <div class="top">
+  <div><small>LUMEN · <span id="aqui">MIRANTE ZERO</span></small><h1 id="titulo">Destinos</h1></div>
+  <button id="fim" aria-label="Fechar" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+ </div>
+ <div role="group" aria-labelledby="orla-nome" id="orla-painel" hidden>
+   <small id="orla-nome">Loft do Mirante</small>
+   <p id="orla-info"></p>
+   <nav id="orla-lugares" aria-label="Experiências deste andar">
+    <button id="orla-visita"><strong id="orla-ato">Olhar a cidade</strong><em id="orla-detalhe">Janela panorâmica</em></button>
+    <button id="orla-sair">Sair para a praça<em>Mirante Zero · a pé</em></button>
+   </nav>
+   <nav id="orla-andar" aria-label="Elevador">
+    <button id="piso-2">02 · Loft do Mirante<em>8,4 m</em></button>
+    <button id="piso-1">01 · Jardim de inverno<em>4,2 m</em></button>
+    <button id="piso-0">00 · Café Orla<em>Térreo</em></button>
+   </nav>
+   <nav id="orla-degraus" aria-label="Escadaria">
+    <button id="orla-subir">Subir a pé<em>24 degraus</em></button>
+    <button id="orla-descer">Descer a pé<em>24 degraus</em></button>
+   </nav>
+ </div>
+ <nav id="ir-orla" hidden>
+  <button class="andar-destino" id="volta-orla">Torre Orla<em>Subir ao loft</em></button>
+ </nav>
+ <nav id="trilha-viva" aria-label="Vivências perto do início">
+   <button class="andar-destino" id="circuito-vivo">Jardim de Ressonância<em>Aproxime e dê um pulso</em></button>
+   <button class="andar-destino" id="banco-vivo">Banco do Mirante<em>Sente e veja a cidade</em></button>
+ </nav>
+ <div id="eixo-urbano" class="linha" aria-hidden="true"><span>Mirante</span><span>Ponte do Pulso</span><span>Âmbar</span><i id="posicao"></i></div>
+ <p id="orientacao">Escolha onde embarcar ou explore a pé.</p>
+ <button class="andar-destino" id="bala">
+   <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 18h24c2 0 3-1.7 1-4L19 7a6 6 0 0 0-4-1H5m-3 6h9l5-5m1 5h8M2 21h28"/></svg>
+   <span><b id="destino-bala">Trem-bala · Serra Alta</b><em id="linha-bala">Embarque em Âmbar · 3 km pelo vale</em></span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+ </button>
+ <div id="serra" hidden>
+   <h2>Trilhas da serra</h2>
+   <nav aria-label="Caminhar na serra">
+     <button class="andar-destino" id="forno">Forno da Serra<em>Prove o menu</em></button>
+     <button class="andar-destino" id="ipe">Ipê do Vento<em>Solte as flores</em></button>
+     <button class="andar-destino" id="bosque">Bosque<em>Araucárias</em></button>
+     <button class="andar-destino" id="miradouro">Varanda do vale<em>Observe as montanhas</em></button>
+   </nav>
+ </div>
+ <nav id="curtas" class="vias" aria-label="Travessia">
+   <button class="andar-destino" id="trem"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M9 5h6m-7 9h1m6 0h1M6 22l3-4m9 4-3-4"/></svg>Trem</button>
+   <button class="andar-destino" id="drone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m8 0h5M6 6v4m12-4v4M3 18h5m8 0h5M6 14v4m12-4v4M2 12c6-5 14-5 20 0-6 5-14 5-20 0Z"/><circle cx="12" cy="12" r="1.4"/></svg>Drone</button>
+   <button class="andar-destino" id="ponte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16h20M6 4v16M18 4v16M2 11 6 6q6 12 12 0l4 5M9 10v6m6-6v6"/></svg>Ponte</button>
+ </nav>
+ <div id="bairros">
+  <div>
+   <h2>Mirante Zero</h2>
+   <nav aria-label="Caminhar ao Mirante">
+    <button class="andar-destino" id="orbita">Órbita central</button>
+    <button class="andar-destino" id="sala">Sala Harmônica</button>
+    <button class="andar-destino" id="vista">Vista de Lumen</button>
+    <button class="andar-destino" id="jardim">Jardim de vidro</button>
+    <button class="andar-destino" id="lojas">Ir à feira</button>
+   </nav>
+  </div>
+  <div>
+   <h2>Âmbar <span class="circuito"><span id="lampadas" aria-hidden="true"><i></i><i></i><i></i></span><span id="conta">Acenda a roda · 0/3</span></span></h2>
+   <nav aria-label="Caminhar a Âmbar">
+    <button class="andar-destino" id="estacao">Estação Âmbar</button>
+    <button class="andar-destino" id="garagem">Garagem Âmbar</button>
+    <button class="andar-destino" id="cafe"><span>Café Garapa</span><em></em></button>
+    <button class="andar-destino" id="radio"><span>Rádio Cora</span><em></em></button>
+    <button class="andar-destino" id="roda"><span>Cais da Roda</span><em></em></button>
+    <button class="andar-destino" id="largada">Corrida Âmbar</button>
+   </nav>
+  </div>
+ </div>
+ <p id="recorde-ambar">Corrida a pé no bairro. Recorde local.</p>
+ <details id="ajustes">
+  <summary>Câmera e desempenho</summary>
+  <label for="sensibilidade">Sensibilidade da câmera <output for="sensibilidade" id="ganho">100%</output></label>
+  <input type="range" id="sensibilidade" min="50" max="150" value="100" step="5">
+  <label><input type="checkbox" id="precisao"> Controle de toque com centro neutro</label>
+  <div class="opts"><label><input type="checkbox" id="eco"> Modo leve</label><label><input type="checkbox" id="reduzir"> Menos movimento</label></div>
+  <p class="pc">WASD: andar · M: mouse livre · V: câmera · T: destinos · Esc: soltar o mouse ou parar a caminhada.</p>
+ </details>
+ <div id="panoramicas">
+ <h2>Rotas panorâmicas</h2>
+ <p>Passeios em outra tela.</p>
+ <a class="linhas-link" href="./transportes.html#mirante">Transportes de Lumen <span>Trem e teleférico</span></a>
+ <a id="expresso" href="./expresso.html">Expresso 07 <span>Viajar a Âmbar</span></a>
+ </div>
+ <a id="voltar" href="./index.html">Perfil e visual</a>
+</dialog>
+<dialog id="cardapio" aria-labelledby="menu-forno">
+ <small>SERRA ALTA · COZINHA ABERTA</small>
+ <h2 id="menu-forno">Forno da Serra</h2>
+ <p>Escolha o que provar. É por conta da casa.</p>
+ <button id="broa">Broa de fubá<span>Com mel e erva-doce</span></button>
+ <button id="caldo">Caldo de abóbora<span>Com gengibre e cebolinha</span></button>
+ <button id="fechar-menu">Voltar ao passeio</button>
+</dialog>
+<script type="module" src="./orla.js?v=84c519bd758b42"></script>
+</body></html>

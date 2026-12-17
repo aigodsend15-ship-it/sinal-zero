@@ -1,0 +1,35 @@
+/* Ações de movimento não mexem nos dois controles nativos do jogo. */
+#vida-ferramentas{display:flex;justify-content:flex-end;gap:6px}
+#vida-ferramentas button{max-width:100%;font-size:.89rem!important;padding:8px 12px!important}
+#pulso-vivo:not([hidden]){color:#bdffe8;background:#133640d9;border-color:#7cebd187}
+#sentar-vivo{color:#ffe0ad;background:#3c3031df}
+#ritmo-vivo{min-height:44px;padding:7px 12px;color:#dbf9f3;background:#09212de3}
+#ritmo-vivo[aria-pressed=true]{border-color:#ffe199;background:#344737;color:#fff3ce}
+#vida-ferramentas:empty{display:none}
+#vida-ferramentas:has(button:not([hidden])){display:flex}
+#vida-ferramentas:not(:has(button:not([hidden]))){display:none}
+#trilha-viva{margin:5px 0 8px}
+#trilha-viva button{color:#c6fff0}
+#trilha-viva p{margin:6px 0 0}
+footer .footer-acoes{display:flex;gap:7px;align-items:center}
+@media(max-width:460px){
+ #vida-ferramentas{gap:4px}
+ #vida-ferramentas button{font-size:.78rem!important;padding:7px 8px!important}
+ #ritmo-vivo{font-size:.87rem;padding:7px 9px}
+}
+/* The actual hit area, not only the drawn idle circle, leaves space for actions. */
+@media (max-width:920px),(any-pointer:coarse),(max-height:510px){
+ :root{--alcance-orla:min(41vw,216px)}
+ #andar{width:var(--alcance-orla)}
+ #acoes{max-width:calc(100vw - var(--l) - var(--r) - var(--alcance-orla))}
+ #vida-ferramentas{max-width:100%}
+ #vida-ferramentas button{min-width:0}
+}
+@media (max-height:440px){:root{--alcance-orla:min(39vw,174px)}}
+@media (max-width:460px){
+ :root{--alcance-orla:clamp(112px,36vw,154px)}
+ #rotas{padding-inline:10px;font-size:.87rem}
+ #rotas svg{display:none}
+ #ritmo-vivo{padding-inline:8px}
+ footer .footer-acoes{gap:5px}
+}

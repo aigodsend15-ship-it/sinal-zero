@@ -1,0 +1,16 @@
+#mapa[data-orla="sim"]>:not(.top,#orla-painel,#ajustes,#voltar){display:none}
+#orla-painel{margin:9px 0 16px}
+#mapa #orla-painel small{color:#baf7da;font-weight:700;letter-spacing:.07em}
+#mapa #orla-painel nav{margin:9px 0}
+#mapa #orla-painel :is(#orla-lugares,#orla-andar){grid-template-columns:1fr}
+#mapa #orla-lugares button,#mapa #ir-orla button{border-color:#75dcce67;background:linear-gradient(120deg,#123a42,#142f4e);color:#c3fae9}
+#mapa #orla-andar button{display:flex;flex-direction:row;justify-content:space-between;align-items:center;padding:11px 10px}
+#mapa #orla-andar em{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+#mapa #orla-andar button[aria-current="location"]{background:#20343a;border-color:#7bcaaf;color:#b0f0de;opacity:1}
+#mapa #orla-andar button[aria-current="location"] em{font-size:.01rem;color:transparent}
+#mapa #orla-andar button[aria-current="location"] em::after{content:'Aqui';font-size:.8rem;color:#aaf2d8}
+#mapa #ir-orla:not([hidden]){grid-template-columns:1fr;margin:5px 0}
+#mapa #orla-painel button:enabled:hover{background:#245169;border-color:#a9fae1}
+#mapa #orla-painel button{width:100%;min-width:0;min-height:45px}
+#mapa #orla-painel{display:block;min-width:0;width:100%}
+#mapa #orla-painel #orla-degraus>button:first-child:has(+[hidden]),#mapa #orla-painel #orla-degraus>button[hidden]+button{grid-column:1/-1}
