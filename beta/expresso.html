@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081429">
+<title>Expresso 07 · Sinal Zero</title>
+<link rel="stylesheet" href="./expresso.css?v=80ea9de2e00274">
+</head>
+<body>
+<canvas id="janela" tabindex="0" aria-label="Expresso 07 nos trilhos sobre Lumen. Arraste ou use as setas para olhar, R para centralizar e V para trocar de câmera."></canvas>
+<main>
+<header>
+ <div class="marca">
+  <svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 2 36 19 19 36 2 19Z M19 9 29 19 19 29 9 19Z M4 30 34 8"/></svg>
+  <div><small>EXPRESSO 07</small><h1 id="destino">Estação Âmbar</h1></div>
+ </div>
+ <nav aria-label="Opções">
+  <button id="rail-sound" aria-pressed="false" aria-label="Som: desligado">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span data-audio-label>Som: desligado</span>
+  </button>
+  <button id="reduzir" title="Menos movimento" aria-pressed="false" aria-label="Menos movimento">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h6m-4 5H1m1 5h6"/><circle cx="14" cy="12" r="7"/><path d="m9 17 10-10"/></svg><span>Menos movimento</span>
+  </button>
+  <a id="sair" href="./mirante.html" title="Sair no Mirante Zero" aria-label="Sair no Mirante Zero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12m0-12L6 18"/></svg></a>
+ </nav>
+</header>
+<div id="aviso" role="status"></div>
+<footer>
+ <div id="ajuda"><span>Arraste para olhar</span><span class="pc"> · Setas para olhar · M para mouse livre</span></div>
+ <section id="viagem">
+  <div class="medidor">
+   <div class="dados"><strong id="trecho">Mirante Zero</strong><span id="velocidade">0 km/h</span><time id="tempo">24 s</time></div>
+   <progress id="progresso" value="0" max="450" aria-label="Trajeto percorrido"></progress>
+  </div>
+  <div class="botoes">
+   <button id="voltar" hidden title="Centralizar câmera (R)" aria-label="Centralizar câmera"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button>
+   <button id="camera" title="Alternar câmera (V)" aria-label="Ver pela cabine" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6"/><circle cx="12" cy="12" r="4"/></svg><span>Cabine</span>
+   </button>
+   <button id="pausa" aria-label="Pausar" title="Pausar (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span>Pausar</span></button>
+   <a id="pular" href="./bairro.html">Pular viagem</a>
+  </div>
+ </section>
+</footer>
+</main>
+<noscript>Ative o JavaScript para viajar. <a href="./bairro.html">Ir para o bairro</a></noscript>
+<script defer src="./rail-audio.js?v=80ea9de2e00274"></script>
+<script type="module" src="./expresso.js?v=80ea9de2e00274"></script>
+</body>
+</html>

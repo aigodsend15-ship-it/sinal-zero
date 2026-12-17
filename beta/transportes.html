@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081528">
+<title>Mapa de linhas · Lumen Linhas · Sinal Zero</title>
+<link rel="stylesheet" href="./transportes.css?v=80ea9de2e00274">
+</head>
+<body id="ambar">
+<main id="mirante">
+  <header>
+    <div class="marca">
+      <svg viewBox="0 0 48 40" aria-hidden="true">
+        <path fill="#82ffe1" d="M2 1h8v22l7 7h26l-8 8H14L2 26z"/>
+        <path fill="#f0fcff" d="M16 1h8v13l3 3h20l-8 8H24l-8-8z"/>
+        <circle cx="36" cy="7" r="5" fill="#ffbb78"/>
+      </svg>
+      <span>LUMEN <b>LINHAS</b></span>
+    </div>
+    <nav aria-label="Ir direto, sem viagem">
+      <span>Ir direto</span>
+      <a href="./mirante.html" aria-label="Ir direto ao Mirante Zero">Mirante</a>
+      <a href="./bairro.html" aria-label="Ir direto à Estação Âmbar">Âmbar</a>
+    </nav>
+  </header>
+
+  <div class="rede">
+    <section class="mapa" aria-labelledby="titulo">
+      <h1 id="titulo">Mapa de linhas</h1>
+      <p class="de-mirante">Partida: <strong>Mirante Zero</strong></p>
+      <p class="de-ambar">Partida: <strong>Estação Âmbar</strong></p>
+      <svg class="planta" viewBox="0 0 360 210" role="img" aria-labelledby="nome-mapa desc-mapa" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <title id="nome-mapa">Linhas sobre a Baía de Vértice</title>
+        <desc id="desc-mapa">O Expresso 07 e o Teleférico de Lumen ligam o Mirante Zero à Estação Âmbar, nos dois sentidos. A garagem fica no bairro de Âmbar.</desc>
+        <defs>
+          <pattern id="ruas" patternUnits="userSpaceOnUse" width="46" height="38" patternTransform="rotate(-28)">
+            <path fill="none" stroke="#25435a" stroke-width=".8" d="M0 0h46v38H0zM17 0v38M0 17h46M35 17v21"/>
+          </pattern>
+          <pattern id="ondas" patternUnits="userSpaceOnUse" width="33" height="21">
+            <path fill="none" stroke="#316783" stroke-width=".7" d="M2 5h6m3 0h4m2 10h9m3 0h1"/>
+          </pattern>
+          <path id="baia" d="M115-5h135l-17 36 17 19v28l19 19-15 30h-22l-11 20v17l-13 13 17 39H105l19-28-22-25 18-21-7-15H95L72 97l16-26h19l19-30-19-19Z"/>
+          <g id="terminal">
+            <circle r="11" fill="#081528" stroke="#f2fcff" stroke-width="3"/>
+            <circle r="4.5" fill="#f2fcff"/>
+          </g>
+          <g id="vagao">
+            <rect x="0" y="0" width="35" height="18" rx="2" fill="#ffb673"/>
+            <path fill="#14263a" d="M0 3h35v10H0z"/>
+            <path fill="#fff0bc" d="M3 5h6v5H3zm9 0h5v5h-5zm8 0h5v5h-5zm8 0h5v5h-5z"/>
+            <path stroke="#14263a" stroke-width="2.5" d="M3 18h6m16 0h6"/>
+          </g>
+        </defs>
+        <rect width="360" height="210" fill="#132b40"/>
+        <rect width="360" height="210" fill="url(#ruas)"/>
+        <path fill="none" stroke="#304d62" stroke-width="2.3" d="M-5 151h52l31 31h45M36 215l42-42V92L-3 11M290-2v49l28 28h46m-4 127-78-78h-41m112 90V45L304-4"/>
+        <use xlink:href="#baia" fill="#0d243e" stroke="#2f5974" stroke-width="7"/>
+        <use xlink:href="#baia" fill="url(#ondas)" stroke="#15364d" stroke-width="4"/>
+        <g fill="#81b5cd" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="550" font-size="15">
+          <text x="177" y="109">Baía de Vértice</text>
+        </g>
+        <g class="via-aerea">
+          <text x="180" y="18" text-anchor="middle" fill="#d3bfff" font-family="system-ui,sans-serif" font-size="16" font-weight="740">Teleférico</text>
+          <path fill="none" stroke="#c6abff" stroke-linejoin="round" stroke-width="5" d="M44 103h21l71-71h88l71 71h19"/>
+          <path stroke="#c6abff" stroke-width="3" fill="none" d="M169 26h20m-9 7v16"/>
+          <path fill="#0b152a" stroke="#c6abff" stroke-width="3.4" d="M161 49h38l3 20-6 6h-32l-6-6Z"/>
+          <path fill="#e5d7ff" d="M164 53h9v11h-11zm12 0h8v11h-8zm11 0h9l2 11h-11z"/>
+          <path stroke="#c6abff" stroke-width="2.5" d="M163 69h34"/>
+        </g>
+        <g class="via-trilhos">
+          <path fill="none" stroke="#ffb673" stroke-linejoin="round" stroke-width="6" d="M44 103v18l48 48h176l46-46v-20"/>
+          <g transform="translate(124,145)">
+            <use xlink:href="#vagao"/><use xlink:href="#vagao" x="37"/>
+            <path fill="#ffb673" d="M74 0h21q7 0 16 13v5H74Z"/>
+            <path fill="#14263a" d="M74 3h14v10H74Zm18 0h6l9 9H92Z"/>
+            <path fill="#fff0bc" d="M76 5h4v5h-4zm7 0h3v5h-3zm18 9h9v2h-9z"/>
+            <path stroke="#14263a" stroke-width="2.5" d="M79 18h6m11 0h7"/>
+          </g>
+          <text x="180" y="194" text-anchor="middle" fill="#ffca98" font-family="system-ui,sans-serif" font-size="16" font-weight="740">Expresso 07</text>
+        </g>
+        <g class="via-local">
+          <path fill="none" stroke="#82ffe1" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round" d="M325 103h7v30l-15 15"/>
+          <rect x="301" y="148" width="26" height="26" rx="4" fill="#82ffe1"/>
+          <path stroke="#071c32" stroke-width="2.2" fill="none" d="M305 168v-10l9-5 9 5v10m-15-7h12m-12 4h12"/>
+          <text x="308" y="194" fill="#98ffeb" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="650">Garagem</text>
+        </g>
+        <use xlink:href="#terminal" x="44" y="103"/><use xlink:href="#terminal" x="314" y="103"/>
+        <g fill="none" stroke="#82ffe1" stroke-width="2">
+          <circle class="de-mirante" display="none" cx="44" cy="103" r="17"/>
+          <circle class="de-ambar" display="none" cx="314" cy="103" r="17"/>
+        </g>
+        <g fill="#f4fcff" font-family="system-ui,sans-serif" font-size="17" font-weight="730">
+          <text x="14" y="45">Mirante</text><text x="14" y="64">Zero</text>
+          <text x="346" y="45" text-anchor="end">Estação</text><text x="346" y="64" text-anchor="end">Âmbar</text>
+        </g>
+      </svg>
+    </section>
+
+    <nav class="embarques" aria-label="Escolha sua viagem">
+      <section class="aerea" aria-labelledby="teleferico">
+        <div class="servico">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8 30 2M11 3l10-2m-5 5v7M6 13h20l2 12-4 4H8l-4-4Zm6 0v10m8-10v10M5 23h22"/></svg>
+          <h2 id="teleferico">Teleférico de Lumen</h2>
+          <time datetime="PT34S">34 s</time>
+        </div>
+        <p>Sobrevoe a Cascata de Néon.</p>
+        <div class="sentidos">
+          <a href="./teleferico.html" aria-label="Ida de teleférico para a Estação Âmbar"><small>Ida</small>Estação Âmbar</a>
+          <a href="./teleferico.html?volta=1" aria-label="Volta de teleférico para o Mirante Zero"><small>Volta</small>Mirante Zero</a>
+        </div>
+      </section>
+
+      <section class="trilhos" aria-labelledby="expresso">
+        <div class="servico">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="22" rx="5"/><path d="M5 15h22M16 8v7M13 6h6m-9 14h2m8 0h2M5 30l5-6m17 6-5-6M8 28h16"/></svg>
+          <h2 id="expresso">Expresso 07</h2>
+          <time datetime="PT24S">24 s</time>
+        </div>
+        <p>Veja a baía da cabine do trem.</p>
+        <div class="sentidos">
+          <a href="./expresso.html" aria-label="Ida de trem para a Estação Âmbar"><small>Ida</small>Estação Âmbar</a>
+          <a href="./expresso.html?volta=1" aria-label="Volta de trem para o Mirante Zero"><small>Volta</small>Mirante Zero</a>
+        </div>
+      </section>
+
+      <section class="local" aria-labelledby="garagem">
+        <div class="servico">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="21" r="5"/><circle cx="25" cy="21" r="5"/><path d="M7 21 12 12h10l-6 9H7m9 0-6-13H7m18 13L20 6h4"/></svg>
+          <h2 id="garagem">Garagem Âmbar</h2>
+        </div>
+        <p>Escolha seu veículo na garagem e toque em <strong>Montar</strong> no bairro.</p>
+        <a href="./bairro.html?garagem=1">Ir à garagem</a>
+      </section>
+    </nav>
+  </div>
+</main>
+</body>
+</html>

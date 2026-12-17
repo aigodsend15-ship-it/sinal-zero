@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1220">
+<title>Garagem Âmbar · Sinal Zero</title>
+<link rel="stylesheet" href="./garagem.css?v=80ea9de2e00274">
+<script type="module" src="./garagem.js?v=80ea9de2e00274"></script>
+</head>
+<body>
+<header>
+ <nav aria-label="Voltar ao jogo">
+  <a class="voltar" href="./bairro.html?garagem=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Voltar a Âmbar</a>
+  <div class="carteira"><span>Créditos de teste</span><strong id="saldo" aria-live="polite">…</strong></div>
+ </nav>
+</header>
+<main>
+ <div class="titulo">
+  <div>
+   <small><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 2 36 19 19 36 2 19Z M19 9 29 19 19 29 9 19Z M4 30 34 8"/></svg>Sinal Zero <i></i> Linha 07</small>
+   <h1>Garagem Âmbar</h1>
+  </div>
+  <button id="guardar" hidden type="button">Ir a pé</button>
+ </div>
+ <p class="intro">Escolha um veículo sem trocar o acessório da Feira. Na volta ao bairro, toque em <b>Montar</b>.</p>
+ <p id="alerta" role="alert" hidden>Não foi possível salvar. Nesta tela você pode testar a seleção, mas as mudanças não vão para o bairro.</p>
+ <noscript>Ative o JavaScript para ver seus créditos e escolher um veículo.</noscript>
+ <section class="vitrine" aria-label="Veículos">
+  <article id="box-pulso">
+   <div class="etiqueta"><span>Bicicleta elétrica</span><b id="preco-pulso">20 créditos</b></div>
+   <svg class="arte" viewBox="0 0 320 152" aria-hidden="true">
+    <defs>
+     <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#9bfff3"/><stop offset=".4" stop-color="#39d4c0"/><stop offset="1" stop-color="#106678"/></linearGradient>
+     <radialGradient id="lume"><stop stop-color="#79ffe6" stop-opacity=".46"/><stop offset="1" stop-color="#79ffe6" stop-opacity="0"/></radialGradient>
+     <g id="aro">
+      <circle r="41" fill="#112638" stroke="#060f19" stroke-width="9"/>
+      <circle r="42" stroke="#61d5c9" stroke-width=".8"/>
+      <circle r="37" stroke="#68ffe2" stroke-width="2.2"/>
+      <g stroke="#9bdcd7" opacity=".38" stroke-width=".9">
+       <path id="raios" d="M-36 0h72M0-36v72M-25-25l50 50M25-25l-50 50"/>
+       <use href="#raios" transform="rotate(22.5)"/>
+      </g>
+      <path d="M-41-14a43 43 0 0 1 56-27" stroke="#a7d6df" stroke-width="1.6"/>
+      <circle r="10" fill="#263e51" stroke="#7c9cac" stroke-width="2" stroke-dasharray="3 1"/>
+     </g>
+    </defs>
+    <ellipse cx="160" cy="138" rx="159" ry="13" fill="url(#lume)"/>
+    <path d="M13 139h295" stroke="#6cffe8" opacity=".5"/>
+    <use href="#aro" x="70" y="93"/><use href="#aro" x="250" y="93"/>
+    <g stroke-linejoin="round" stroke-linecap="round">
+     <path d="M70 86l77-1a12 12 0 0 1 1 24L70 100a7 7 0 0 1 0-14Z" stroke="#618590" stroke-width="1.8"/>
+     <path d="M214 11l36 82M149 97l-36-79" stroke="#060e19" stroke-width="10"/>
+     <path d="M214 11l36 82M149 97l-36-79" stroke="#647a8f" stroke-width="5"/>
+     <path d="M250 93l-22-49M149 97 70 93l53-56 26 60 77-59-4-10-99 9" stroke="#041c23" stroke-width="10"/>
+     <path d="M250 93l-22-49M149 97 70 93l53-56 26 60 77-59-4-10-99 9" stroke="url(#metal)" stroke-width="6"/>
+     <path d="m151 92 67-53M124 35l95-9" stroke="#c5fff9" stroke-width="2.5"/>
+     <path d="m149 88 52-42 8 12-54 42z" fill="#0c2837" stroke="#72eedb" stroke-width="1.6"/>
+     <path d="m179 67-8 8h8l-5 6 13-10-9 1 6-7Z" fill="#e7ffff"/>
+     <path d="m147 96 6 15h10m-13-14-3-14h-10" stroke="#98acb5" stroke-width="3"/>
+     <circle cx="149" cy="97" r="9" fill="#162c40" stroke="#85ffe7" stroke-width="2"/>
+     <path d="M96 14q1-4 8-3l35 3-1 6-29 2q-14 0-13-8ZM204 8h22l-3 8h-19Z" fill="#2f4458" stroke="#718294" stroke-width="1.5"/>
+     <path d="M225 13q27 4 5 27" stroke="#72859a" stroke-width="1.7"/>
+     <path d="M223 25h10" stroke="#defde9" stroke-width="5"/><path d="M114 28h-8" stroke="#ff8e7e" stroke-width="4"/>
+     <path d="M231 21 306 9v30l-75-11Z" fill="#b7fbf8" opacity=".10"/>
+    </g>
+   </svg>
+   <h2>Pulso</h2>
+   <button type="button" id="pulso" disabled>20 créditos</button>
+  </article>
+  <article id="box-nimbus">
+   <div class="etiqueta"><span>Scooter</span><b id="preco-nimbus">30 créditos</b></div>
+   <svg class="arte" viewBox="0 0 320 152" aria-hidden="true">
+    <defs>
+     <linearGradient id="tinta" x2=".1" y2="1"><stop stop-color="#ffcc86"/><stop offset=".32" stop-color="#ff9656"/><stop offset=".74" stop-color="#de553b"/><stop offset="1" stop-color="#9d3031"/></linearGradient>
+     <radialGradient id="brilho"><stop stop-color="#ff9656" stop-opacity=".5"/><stop offset="1" stop-color="#ff9656" stop-opacity="0"/></radialGradient>
+     <g id="pneu">
+      <circle r="31" fill="#0a101d" stroke="#435062" stroke-width="1.5"/>
+      <circle r="25" stroke="#313442" stroke-width="2"/>
+      <circle r="19" fill="#293047" stroke="#ffdfb4" stroke-width="3"/>
+      <circle r="13" stroke="#7b8191" stroke-width="6" stroke-dasharray="3 5.17"/>
+      <circle r="6" fill="#d0c5b9" stroke="#3f3b43" stroke-width="2"/>
+     </g>
+    </defs>
+    <ellipse cx="160" cy="138" rx="159" ry="13" fill="url(#brilho)"/>
+    <path d="M13 139h295" stroke="#ff9656" opacity=".5"/>
+    <use href="#pneu" x="73" y="108"/><use href="#pneu" x="244" y="108"/>
+    <g stroke-linejoin="round" stroke-linecap="round">
+     <path d="M49 67 34 65l-6 29h12M202 30l-2-16-15-5m35 19-3-20 9-4" stroke="#b9a99d" stroke-width="3"/>
+     <path d="M188 6q5 3 1 8l-12-1q-8-4 0-8ZM227 3q8-3 10 5l-12 3q-5-2 2-8" fill="#ff9656"/>
+     <path d="M207 27 244 108" stroke="#626572" stroke-width="10"/>
+     <path d="M207 27 244 108" stroke="#e6c8ae" stroke-width="4"/>
+     <path d="M243 108 225 68" stroke="#454c62" stroke-width="9"/>
+     <path d="M72 108h56l5-12-64 1-15 14Z" fill="#515165" stroke="#2c2c41" stroke-width="4"/>
+     <path d="M59 122h49l9-12H45l2 6Z" fill="#948e8f" stroke="#333747" stroke-width="2"/>
+     <path d="M76 59q41-4 59 6l-2 24q0 6 8 6h33q33-3 27-34l-6-25 20-4q8 10 11 30-2 21-25 40l-13 5H123l-18-20-29-6Z" fill="url(#tinta)" stroke="#572731" stroke-width="2"/>
+     <path d="M39 84q4-25 28-26l55 2q31 0 24 28l-10 15H110l-4-6q-10-23-31-21-19-1-33 17l-9-1Z" fill="url(#tinta)" stroke="#551d2a" stroke-width="2"/>
+     <path d="M38 86q16-23 45-20l36 3q15 1 19 10m6 22h38q20 0 36-33" stroke="#ffeac4" stroke-width="3.6"/>
+     <path d="M109 81h18m-15 6h13m-9 6h7" stroke="#903633" stroke-width="2.8"/>
+     <path d="M192 42q9-5 24-6l-3-14q-6-5-25 1l-7 2 4 10Z" fill="#d44e3d"/>
+     <circle cx="216" cy="27" r="10" fill="#fff6d5" stroke="#ff985b" stroke-width="4"/>
+     <path d="M203 29h-26" stroke="#262033" stroke-width="6"/>
+     <path d="M54 52q1-7 10-7l49 1 24 4q13 4 7 13H65q-12-1-11-11Z" fill="#4b2d31" stroke="#241f2a" stroke-width="2"/>
+     <path d="M60 51q34-3 76 5" stroke="#bc8b6d" stroke-dasharray="2 3" stroke-width="1.8"/>
+     <path d="M207 89q4-16 30-20 26-6 43 23l-10 2q-20-26-55 1Z" fill="url(#tinta)" stroke="#8d3831" stroke-width="1.5"/>
+     <path d="M47 63 43 72" stroke="#ff5e59" stroke-width="6"/>
+     <path d="M223 22 311 7v43l-88-17Z" fill="#ffde96" opacity=".1"/>
+    </g>
+   </svg>
+   <h2>Nimbus</h2>
+   <button type="button" id="nimbus" disabled>30 créditos</button>
+  </article>
+  <article id="box-volta">
+   <div class="etiqueta"><span>Moto elétrica</span><b id="preco-volta">Grátis</b></div>
+   <svg class="arte" viewBox="0 0 320 152" aria-hidden="true">
+    <ellipse cx="160" cy="132" rx="133" ry="8" fill="#060a1b" opacity=".75"/>
+    <g stroke="#101225" stroke-width="10" fill="#595c79">
+     <circle cx="72" cy="98" r="31"/><circle cx="250" cy="98" r="31"/>
+    </g>
+    <g fill="none" stroke="#c8acf9" stroke-width="3">
+     <circle cx="72" cy="98" r="25"/><circle cx="250" cy="98" r="25"/>
+    </g>
+    <g stroke-linecap="round">
+     <path d="M72 98 156 79M250 98 204 28" fill="none" stroke="#808297" stroke-width="12"/>
+     <path d="M72 98 156 79M250 98 204 28" fill="none" stroke="#d6d5f5" stroke-width="3"/>
+     <path d="M52 32 135 46 210 38 196 76 172 108 124 108 99 61 52 47Z" fill="#423673"/>
+     <path d="M135 46 154 23 198 27 214 47 193 65 142 66Z" fill="#8460d0"/>
+     <path d="M129 49 154 23 198 27 208 35 164 32Z" fill="#c8acf9"/>
+     <path d="M101 39 135 43 139 51 101 51 52 43 52 31Z" fill="#b9a8ea"/>
+     <path d="M104 38 134 42 141 52 106 50Z" fill="#151929"/>
+     <path d="M119 71 184 71 167 98 134 98Z" fill="#18213e"/>
+     <path d="M142 91 148 78M152 91 158 78M162 91 168 78" stroke="#c8acf9" stroke-width="4"/>
+     <path d="M204 29 216 21 234 45 223 55 202 49Z" fill="#473973"/>
+     <path d="M223 49 231 44" stroke="#f1f6ff" stroke-width="5"/>
+     <path d="M53 38 63 40" stroke="#ff5c74" stroke-width="6"/>
+    </g>
+   </svg>
+   <h2>Volta</h2>
+   <button type="button" id="volta" disabled>Selecionar</button>
+  </article>
+ </section>
+ <div class="selecao">
+  <p id="estado" role="status"></p>
+  <a id="sair" href="./bairro.html?garagem=1">Explorar Âmbar <span aria-hidden="true">→</span></a>
+ </div>
+ <section class="placar" aria-labelledby="corrida">
+  <div>
+   <small>Recorde pessoal</small>
+   <h2 id="corrida">Corrida Âmbar</h2>
+   <p>Na largada, abra o Mapa e escolha <b>Começar corrida a pé</b>. Passe pelos 3 portais.</p>
+  </div>
+  <div class="marca">
+   <strong id="tempo">Sem marca</strong><b id="medalha" hidden></b>
+   <p id="metas"></p>
+  </div>
+ </section>
+ <section class="tarefas" aria-labelledby="ganhos">
+  <h2 id="ganhos">Onde ganhar créditos</h2>
+  <p>Cada objetivo vale uma vez neste navegador.</p>
+  <ul>
+   <li><a href="./bairro.html?garagem=1">Visitar a Garagem em Âmbar</a><b id="oficina">+20</b></li>
+   <li><a href="./bairro.html?garagem=1">Concluir a Corrida Âmbar</a><b id="piloto">+15</b></li>
+   <li><a href="./mirante.html">Entrar na Sala Harmônica</a><b id="sala">+20</b></li>
+   <li><a href="./mirante.html">Visitar a cobertura do Mirante</a><b id="vista">+25</b></li>
+  </ul>
+ </section>
+ <footer>Créditos de teste, sem valor real. Saldo, veículos e recorde ficam neste navegador, mesmo se você trocar de apelido.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18172f">
+<title>Teleférico de Lumen · Sinal Zero</title>
+<link rel="stylesheet" href="./teleferico.css?v=80ea9de2e00274">
+</head>
+<body>
+<canvas id="janela" tabindex="0" aria-label="Teleférico de Lumen. Arraste ou use as setas para olhar. R centraliza, V troca a câmera, P pausa."></canvas>
+<main>
+ <header>
+  <div class="rota">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m1 7 30-5M14 5l1 7m-8 0h18l3 10-4 6H8l-4-6ZM5 22h22m-16 0v-9m10 9v-9"/></svg>
+   <div><small>TELEFÉRICO</small><h1 id="destino">Estação Âmbar</h1></div>
+  </div>
+  <nav aria-label="Opções">
+   <button id="rail-sound" aria-pressed="false" aria-label="Som: desligado">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span data-audio-label>Som: desligado</span>
+   </button>
+   <button id="reduzir" title="Menos movimento" aria-pressed="false" aria-label="Menos movimento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 7h6m-4 5H1m1 5h5"/><circle cx="14" cy="12" r="7"/><path d="m9 17 10-10"/></svg><span>Menos movimento</span>
+   </button>
+   <a id="sair" href="./mirante.html" title="Sair no Mirante Zero" aria-label="Sair no Mirante Zero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12m0-12L6 18"/></svg></a>
+  </nav>
+ </header>
+ <div id="aviso" role="status"></div>
+ <footer>
+  <div id="ajuda">Arraste para olhar<span> · R centraliza · V troca a câmera</span></div>
+  <section>
+   <div class="medidor">
+    <div class="dados"><strong id="trecho">Mirante Zero</strong><time id="tempo">34 s</time></div>
+    <progress id="progresso" value="0" max="34" aria-label="Trajeto percorrido"></progress>
+   </div>
+   <div class="botoes">
+    <button id="camera" title="Alternar câmera (V)" aria-label="Ver pela cabine" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6"/><circle cx="12" cy="12" r="4"/></svg><span>Cabine</span></button>
+    <button id="foto" title="Tirar foto" aria-label="Tirar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>Foto</span></button>
+    <button id="pausa" aria-label="Pausar" title="Pausar (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><span>Pausar</span></button>
+    <a id="pular" href="./bairro.html">Pular viagem</a>
+   </div>
+  </section>
+ </footer>
+</main>
+<dialog id="postal" aria-labelledby="titulo"><h2 id="titulo">Cartão-postal</h2><img id="previa" alt="Vista do teleférico"><div class="botoes"><button id="fechar">Fechar</button><a id="baixar" download="Lumen.png">Salvar foto</a></div></dialog>
+<noscript>Ative o JavaScript para viajar. <a href="./bairro.html">Ir para o bairro</a></noscript>
+<script type="module" src="./rail-audio.js?v=80ea9de2e00274"></script>
+<script type="module" src="./teleferico.js?v=80ea9de2e00274"></script>
+</body>
+</html>

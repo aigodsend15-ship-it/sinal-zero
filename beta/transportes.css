@@ -1,0 +1,114 @@
+*{box-sizing:border-box}
+:root{
+ color-scheme:dark;--papel:#081528;--claro:#f4fcff;--texto:#bcd6e2;
+ --lilas:#c6abff;--ambar:#ffbb78;--menta:#82ffe1;--divisao:#2c455b;
+ font:100%/1.4 system-ui,-apple-system,sans-serif;background:var(--papel);color:var(--claro)
+}
+body,h1,h2,p{margin:0}
+body{
+ min-height:100vh;min-height:100svh;
+ padding:env(safe-area-inset-top) max(1rem,4vw,env(safe-area-inset-right)) max(1.2rem,env(safe-area-inset-bottom)) max(1rem,4vw,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at 10% 40%,#102e46,transparent 62%)
+}
+main{max-width:74rem;margin:auto}
+header,.marca,header nav,.servico,a{display:flex;align-items:center}
+header{min-height:clamp(4rem,11svh,6.6rem);justify-content:space-between;gap:.6rem;border-bottom:1px solid var(--divisao)}
+.marca{font-size:1.06rem;letter-spacing:.12em;font-weight:850;line-height:1.1;gap:.7rem}
+.marca svg{width:2.55rem;flex:none}
+.marca b{color:var(--menta);font-weight:600}
+header nav{gap:1.35rem}
+header nav span{font-size:.875rem;color:var(--texto)}
+a{
+ color:inherit;min-height:44px;font-weight:660;line-height:1.2;justify-content:center;
+ text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:#7999ae;
+ touch-action:manipulation
+}
+a:focus-visible{outline:3px solid white;outline-offset:4px}
+h1{font-size:clamp(2rem,4.55vw,4.15rem);letter-spacing:-.057em;line-height:1.05;margin-bottom:.5em}
+.rede{
+ display:grid;align-items:center;
+ grid-template-columns:minmax(0,1.35fr) minmax(21rem,1fr);
+ gap:clamp(2rem,5vw,5rem);padding:clamp(1.8rem,5vh,4rem) 0
+}
+.planta{display:block;width:100%;border:1px solid #36556a;border-radius:.75rem}
+.embarques section+section{border-top:1px solid var(--divisao);margin-top:1.3rem;padding-top:1.3rem}
+.aerea{--tinta:var(--lilas)}
+.trilhos{--tinta:var(--ambar)}
+.local{--tinta:var(--menta)}
+.servico{gap:.72rem}
+.servico svg{flex:none;width:1.9rem;stroke:var(--tinta);fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+h2{font-size:clamp(1.22rem,2.1vw,1.7rem);font-weight:690;letter-spacing:-.035em;line-height:1.15}
+time{margin-left:auto;white-space:nowrap;color:var(--tinta);font-weight:650;font-variant-numeric:tabular-nums}
+p{color:var(--texto);margin:.45rem 0 .85rem;text-wrap:pretty}
+strong{font-weight:670;color:var(--claro)}
+.sentidos{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.embarques a{
+ flex-direction:column;text-align:center;text-decoration:none;
+ color:#071525;background:var(--tinta);border-radius:.5rem;min-height:3rem;
+ gap:.15rem;padding:.65rem .5rem;font-weight:735
+}
+.embarques small{text-transform:uppercase;font-size:.75rem;letter-spacing:.12em;font-weight:620}
+.embarques a:active{filter:brightness(.84)}
+/* As duas âncoras ficam no topo: nenhuma desloca a tela até os botões.
+   Sem origem, o mapa mostra os dois sentidos com a mesma ênfase. */
+main{scroll-margin-top:max(4rem,env(safe-area-inset-top))}
+.mapa p{font-size:.9rem;margin:-.25rem 0 .8rem}
+.de-ambar,.de-mirante{display:none}
+#ambar:target .de-ambar,#mirante:target .de-mirante{display:block}
+#ambar:target .sentidos a:first-child,#mirante:target .sentidos a:last-child{
+ background:#0a1c31;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)
+}
+@media(hover:hover){
+ header a:hover{color:var(--menta);text-decoration-color:currentColor}
+ .embarques a:hover{filter:brightness(1.1)}
+ .rede:has(.aerea:is(:hover,:focus-within)) :is(.via-trilhos,.via-local),
+ .rede:has(.trilhos:is(:hover,:focus-within)) :is(.via-aerea,.via-local),
+ .rede:has(.local:is(:hover,:focus-within)) :is(.via-aerea,.via-trilhos){opacity:.43}
+}
+@media(max-width:48rem){
+ main{max-width:33rem}
+ header{min-height:3.7rem}
+ .marca{font-size:.875rem;gap:.46rem}
+ .marca svg{width:2.15rem}
+ header nav{font-size:.94rem;gap:1rem}
+ header nav span{display:none}
+ .rede{display:block;padding:1.35rem 0 0}
+ h1{font-size:clamp(1.8rem,7vw,2.6rem);margin-bottom:.44em}
+ .mapa{margin-bottom:1.15rem}
+ .embarques section+section{margin-top:1rem;padding-top:1rem}
+ .servico{gap:.55rem}
+ .servico svg{width:1.65rem}
+ time{font-size:.94rem}
+ p{margin:.35rem 0 .6rem}
+ .sentidos{gap:.5rem}
+ .embarques a{padding:.52rem .35rem}
+}
+@media(max-width:25rem),(max-width:48rem) and (max-height:40rem){
+ .marca b{display:block}
+ header{min-height:3.35rem}
+ header nav{gap:.85rem;font-size:.9rem}
+ .rede{padding-top:.8rem}
+ h1{font-size:1.65rem}
+ h2{font-size:1.1rem}
+ .mapa{margin-bottom:.85rem}
+ .embarques section+section{margin-top:.75rem;padding-top:.75rem}
+ .embarques a{font-size:.91rem}
+}
+@media(min-width:34rem) and (max-width:48rem) and (orientation:landscape){
+ body{padding-inline:max(.75rem,env(safe-area-inset-left)) max(.75rem,env(safe-area-inset-right))}
+ main{max-width:none}
+ .rede{display:grid;align-items:start;grid-template-columns:1fr 1.25fr;gap:1rem}
+ .mapa{position:sticky;top:.75rem}
+ .sentidos a{font-size:.875rem}
+}
+@media(max-width:19rem){
+ .marca{font-size:.75rem}
+ .marca svg{width:1.75rem}
+ header nav{gap:.5rem}
+ .sentidos{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ .planta g{transition:opacity .15s}
+ .embarques a{transition:filter .15s}
+}
+@media(forced-colors:active){.embarques a{border:1px solid LinkText}}

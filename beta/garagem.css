@@ -1,0 +1,96 @@
+:root{color-scheme:dark;--ouro:#ffca81;--gelo:#68ffe2;--fraco:#b3c3d8;--linha:#354256;--espaco:clamp(14px,4vw,36px);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:#f8fafc;background:radial-gradient(ellipse at 74% -15%,#38252b 0,transparent 43%),radial-gradient(ellipse at 17% 0,#183044,transparent 53%),#0b1120}
+header{background:#0c1220f7;border-bottom:1px solid #ffffff19;position:sticky;top:0;z-index:1;padding-top:env(safe-area-inset-top)}
+nav,main{max-width:980px;padding-inline:max(var(--espaco),env(safe-area-inset-left)) max(var(--espaco),env(safe-area-inset-right));margin:auto}
+nav,.titulo,.carteira,.etiqueta,.selecao,.placar,li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding-block:10px}
+a,button{font:inherit;font-weight:650;color:inherit;touch-action:manipulation}
+button,.voltar,#sair{min-height:44px;min-width:44px;display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;border-radius:24px;font-size:.92rem}
+button{border:1px solid var(--linha);background:#101a2d;cursor:pointer;padding:8px 18px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offset:4px}
+.voltar svg,small svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+.carteira{font-size:.85rem;color:var(--fraco);gap:10px;line-height:1.15}
+.carteira strong{color:var(--ouro);font-size:1.48rem;font-variant-numeric:tabular-nums}
+main{padding-block:clamp(19px,4vw,38px) max(24px,env(safe-area-inset-bottom))}
+.titulo{flex-wrap:wrap;gap:8px}
+small{display:flex;align-items:center;gap:9px;color:var(--ouro);font-size:.7rem;font-weight:750;text-transform:uppercase;letter-spacing:.18em}
+i{background:currentColor;width:3px;height:3px;border-radius:50%}
+h1,h2,p{margin:0}
+h1{letter-spacing:-.054em;font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin-top:6px}
+h2{letter-spacing:-.03em;font-size:1.32rem}
+p,footer{color:var(--fraco);font-size:.93rem}
+.intro{margin:8px 0 20px}
+#alerta{background:#472818;border:1px solid #ad6c36;color:#ffe8bf;padding:10px;border-radius:12px;margin-bottom:18px}
+.vitrine,.tarefas ul{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+article{--cor:var(--gelo);--fundo:#154447;--halo:#1f4c4e;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 14px;border:1px solid #e7f3ff2e;border-radius:20px;background:linear-gradient(164deg,var(--fundo) 0%,#142234 38%,#101827 86%);padding:clamp(14px,2vw,22px)}
+#box-volta{--cor:#c8acf9;--fundo:#37284d;--halo:#543584}
+@media(min-width:621px){.vitrine{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:621px) and (max-width:920px){.vitrine article{grid-template-columns:minmax(0,1fr)}.vitrine article button{width:100%}.etiqueta{font-size:.8rem}}
+#box-nimbus{--cor:#ffac74;--fundo:#50312a;--halo:#5c352d}
+article.ativo{border-color:var(--cor)}
+.etiqueta,.arte{grid-column:1 / -1}
+.etiqueta{color:#dce7ef;font-size:.85rem;font-weight:600}
+.etiqueta b{color:var(--cor)}
+.arte{display:block;fill:none;stroke:none;width:100%;height:clamp(138px,20vw,204px);padding:10px 0;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 31px,#acfdfa0a 32px),repeating-linear-gradient(0deg,transparent 0 31px,#acfdfa0a 32px),radial-gradient(ellipse at center,var(--halo) 0,transparent 74%),#0b1423}
+article h2{font-size:clamp(1.36rem,3vw,1.77rem);line-height:1.12;letter-spacing:-.045em}
+article button{justify-self:end;background:var(--cor);color:#0b1523;border:none;line-height:1.2}
+article button:disabled{background:#233345;color:#c8d7e7;cursor:default}
+article.ativo button:disabled{background:var(--fundo);color:var(--cor)}
+.selecao{padding-block:14px}
+#sair{color:var(--ouro);flex-shrink:0}
+#sair span{font-size:1.4rem}
+#estado{font-size:.88rem;color:#dce7ef}
+.placar{padding:20px 22px;background:linear-gradient(112deg,#1f2637,#151c2c);border:1px solid var(--linha);border-radius:17px;gap:18px}
+.placar h2{margin:3px 0}
+.placar p,.tarefas p{font-size:.86rem}
+.marca{flex-shrink:0;text-align:right}
+#tempo{font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-size:1.42rem}
+#medalha{display:inline-block;vertical-align:3px;padding:3px 10px;border-radius:18px;margin-left:8px;font-size:.8rem;background:#e39b78;color:#0f1323}
+#medalha.Prata{background:#d7dce7}
+#medalha.Ouro{background:var(--ouro)}
+#metas{margin-top:4px}
+.tarefas{padding-top:22px}
+.tarefas ul{gap:0 26px;list-style:none;padding:0;margin:14px 0 0}
+li{border-top:1px solid #354256bf;font-size:.9rem;gap:6px}
+li a{display:flex;align-items:center;min-height:48px;flex:1;padding:5px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#859bb45c;font-weight:500}
+li b{font-size:.88rem;color:var(--ouro);flex-shrink:0}
+li .feito{color:var(--gelo);font-size:.8rem}
+footer{font-size:.8rem;margin-top:14px}
+@media(hover:hover){a:hover,#guardar:hover{color:var(--ouro)}#sair:hover{color:white}article button:not(:disabled):hover{background:white}}
+@media(max-width:800px){
+ article{grid-template-columns:minmax(0,1fr)}
+ article button{width:100%}
+ .arte{height:clamp(126px,19vw,165px)}
+ .placar{align-items:start;flex-direction:column;gap:8px}
+ .marca{text-align:left}
+}
+@media(max-width:620px){
+ .vitrine,.tarefas ul{grid-template-columns:minmax(0,1fr)}
+ .vitrine{gap:12px}
+ article{grid-template-columns:auto minmax(0,1fr)}
+ article button{width:auto}
+ .arte{height:clamp(128px,39vw,180px);padding:5px 0}
+ .titulo{align-items:end}
+ .placar{padding:16px}
+ .intro{font-size:.88rem;margin-bottom:16px}
+ .selecao{flex-wrap:wrap;gap:2px}
+ .selecao p{width:100%}
+ h1{font-size:1.98rem}
+}
+@media(max-width:440px){
+ nav{padding-block:5px;gap:6px}
+ .carteira span{max-width:67px;text-align:right;font-size:.78rem}
+ .voltar{font-size:.86rem;gap:5px}
+ .etiqueta{font-size:.8rem}
+ article button{padding:7px 12px;font-size:.84rem}
+ .intro{line-height:1.38}
+ #guardar{font-size:.82rem;padding:5px 12px}
+}
+@media(max-width:360px){
+ article h2{font-size:1.23rem}
+ article button{font-size:.8rem;padding:7px 9px}
+ li{font-size:.82rem}
+}
+@media(max-height:390px){header{position:static}}

@@ -1,0 +1,53 @@
+:root{color-scheme:dark;--menta:#96fbea;--left:max(16px,env(safe-area-inset-left),3vw);--right:max(16px,env(safe-area-inset-right),3vw);--top:max(16px,env(safe-area-inset-top),3vh);--bottom:max(20px,env(safe-area-inset-bottom),4vh);font:16px/1.25 system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body,html,canvas,main{position:fixed;inset:0;width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:#081429;color:#f8ffff;user-select:none;-webkit-user-select:none}
+canvas{outline:none;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:2px solid #ffcd95;outline-offset:-2px}
+main{pointer-events:none;background:linear-gradient(#020a1fdf,transparent 24%,transparent 72%,#03091bdd);text-shadow:0 1px 6px #020b1c}
+button,a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;font:600 .9rem/1.1 system-ui;text-decoration:none;cursor:pointer;pointer-events:auto;touch-action:manipulation;padding:0 14px;border:1px solid #ccfaff55;background:#050e22cf;color:inherit;border-radius:28px}
+button[aria-pressed=true],button:hover,a:hover{color:var(--menta);border-color:var(--menta)}
+button:focus-visible,a:focus-visible{outline:2px solid #ffcd95;outline-offset:2px}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:none}
+header,footer{position:absolute;left:var(--left);right:var(--right)}
+header,nav,.marca,#viagem,.botoes,.dados{display:flex;align-items:center;gap:8px}
+header{top:var(--top);justify-content:space-between}
+.marca svg{width:40px;height:40px;color:var(--menta)}
+small{display:block;font-size:.75rem;font-weight:800;letter-spacing:.18em;color:var(--menta)}
+h1{margin:0;font-size:1.3rem;letter-spacing:-.036em}
+#sair,#voltar{padding:0}
+#rail-sound[aria-pressed=false] .on,#rail-sound[aria-pressed=true] .off{display:none}
+#aviso:not(:empty),#ajuda{max-width:98%;width:max-content;text-align:center;padding:7px 15px;font-size:.875rem;background:#050e22b8;border-radius:30px}
+#aviso:not(:empty){position:absolute;left:50%;top:calc(var(--top) + 56px);transform:translateX(-50%);font-weight:600}
+footer{bottom:var(--bottom)}
+#ajuda{margin:0 auto 18px}
+#viagem{max-width:912px;margin:auto;gap:24px;justify-content:space-between}
+.medidor{flex:auto;min-width:0}
+.dados{font-size:.94rem;font-weight:600;gap:18px;font-variant-numeric:tabular-nums}
+strong{letter-spacing:-.02em;font-size:1rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#velocidade{margin-left:auto;text-align:right;white-space:nowrap;color:var(--menta)}
+time{min-width:30px;white-space:nowrap;text-align:right}
+progress{appearance:none;display:block;border:none;height:5px;width:100%;border-radius:2em;background:#cfe8ff55;overflow:hidden;color:var(--menta);margin-top:10px}
+progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:var(--menta)}
+progress::-moz-progress-bar{background:var(--menta)}
+#pular{background:var(--menta);color:#071627;text-shadow:none;padding:0 20px;border:none;font-weight:750}
+#pular:hover{background:white}
+#pular.chegou{background:#ffcd95}
+noscript{position:fixed;inset:20%;background:#081429;padding:18px}
+@media(max-width:880px),(max-height:450px){.botoes button span,nav button span{display:none}.botoes button,nav button{padding:0}#viagem{gap:16px}}
+@media(max-width:660px),(any-pointer:coarse){.pc{display:none}}
+@media(max-width:570px){
+ #viagem{display:block}.botoes{justify-content:center;margin-top:15px}#pular{flex:auto}#ajuda{margin-bottom:12px}
+ main{background:linear-gradient(#020a1fd6,transparent 22%,transparent 67%,#03091bf5)}
+}
+@media(max-width:430px){
+ :root{--left:max(10px,env(safe-area-inset-left));--right:max(10px,env(safe-area-inset-right))}
+ .marca svg{width:27px;height:27px}h1{font-size:1rem}nav,.marca,header,.botoes{gap:5px}
+ small{font-size:.75rem;letter-spacing:.09em}.dados{font-size:.875rem;gap:11px}strong{font-size:.93rem}
+ #pular{padding:0 12px}
+}
+@media(max-width:354px){.marca svg{display:none}#pular{padding:0 8px}}
+@media(max-height:450px){:root{--top:max(7px,env(safe-area-inset-top));--bottom:max(9px,env(safe-area-inset-bottom))}#ajuda{display:none}#aviso:not(:empty){top:var(--top);max-width:32vw}strong{font-size:.875rem}.dados{font-size:.875rem;gap:9px}.marca svg{width:27px;height:27px}h1{font-size:1rem}}
+@media(max-height:450px) and (max-width:575px){#viagem{display:flex}.botoes{margin:0}.botoes button span{display:none}.dados{flex-wrap:wrap;gap:2px 8px}.dados strong{flex-basis:100%}#velocidade{margin:0}progress{margin-top:4px}.marca svg{display:none}#aviso:not(:empty){top:calc(var(--top) + 48px);max-width:90%}}

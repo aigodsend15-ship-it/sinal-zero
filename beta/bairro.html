@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1322">
+<title>Estação Âmbar · Sinal Zero</title>
+<link rel="stylesheet" href="./ambar.css?v=80ea9de2e00274">
+</head>
+<body>
+<canvas id="mundo" tabindex="0" aria-label="Estação Âmbar, bairro sobre os telhados. Toque no chão para andar e arraste para olhar. Use o mapa para ir a um ponto de luz."></canvas>
+<main>
+ <header>
+  <div class="marca"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M19 2 36 19 19 36 2 19Z M19 9 29 19 19 29 9 19Z M4 30 34 8"/></svg><div><small>LINHA 07 · SOLO</small><strong id="zona">Estação Âmbar</strong></div></div>
+  <section>
+   <button id="mouse" aria-pressed="false" title="Mouse livre (M)" aria-label="Olhar sem arrastar"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 5v5"/></svg><span>Mouse livre</span></button>
+   <button id="camera" title="Alternar câmera (V)" aria-label="Visão em primeira pessoa" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9V3h6M16 3h6v6M2 15v6h6M16 21h6v-6"/><circle cx="12" cy="12" r="4"/></svg></button>
+   <button id="rail-sound" title="Ativar som" aria-label="Ativar som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path class="on" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span data-audio-label>Som: desligado</span></button>
+  </section>
+ </header>
+ <button class="status" id="luzes" aria-haspopup="dialog"><span id="lampadas" aria-hidden="true"><i></i><i></i><i></i></span><span id="conta">Acenda a roda · 0/3</span></button>
+ <div id="dica"><span class="pc">Clique para andar · WASD · arraste para olhar · M para mouse livre</span><span class="cel">Toque para andar · arraste para olhar</span></div>
+ <div id="aviso" role="status"></div>
+ <aside id="atividade-ambar" aria-label="Atividades de Âmbar">
+  <button id="conversa" type="button" hidden>Conversar</button>
+  <a id="garagem-porta" href="./garagem.html" hidden>Abrir garagem</a>
+  <button id="montar" type="button" hidden>Montar</button>
+  <div id="prova" hidden><span id="prova-situacao" role="status"></span><span id="prova-relogio" aria-hidden="true"></span><button id="cancelar-prova" type="button">Cancelar</button></div>
+ </aside>
+ <div id="mira" hidden></div>
+ <div id="andar" aria-label="Controle de movimento"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M45 13 50 9 55 13 M45 87 50 91 55 87 M13 45 9 50 13 55 M87 45 91 50 87 55"/></svg><span id="polegar"></span></div>
+ <footer>
+  <div class="identidade"><small id="titulo-local">EXPLORANDO</small><b id="nick"></b></div>
+  <div class="actions">
+    <a id="trem" href="./expresso.html?volta=1" title="Voltar de trem ao Mirante"><svg viewBox="0 0 24 24"><path d="M6 17 2 21M18 17l4 4M6 20h12M4 11h16M9 6h6"/><rect x="4" y="3" width="16" height="14" rx="4"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/></svg>Voltar de trem</a>
+    <button id="rotas" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></svg>Mapa</button>
+  </div>
+ </footer>
+</main>
+<dialog id="mapa" aria-labelledby="titulo">
+ <div class="top"><div><small>ESTAÇÃO ÂMBAR</small><h1 id="titulo">Circuito de luz</h1></div><button id="fim" aria-label="Fechar" autofocus>×</button></div>
+ <p id="missao">Visite os três pontos na ordem que quiser para acender a roda. Escolha um para caminhar até lá.</p>
+ <nav>
+  <button id="cafe"><span>Café Garapa</span><em></em></button>
+  <button id="radio"><span>Rádio Cora</span><em></em></button>
+  <button id="roda"><span>Cais da Roda</span><em></em></button>
+  <button id="estacao"><span>Plataforma 07</span><em>Estação</em></button>
+  <button id="garagem"><span>Garagem Âmbar</span><em>Veículos</em></button>
+  <button id="largada"><span>Corrida Âmbar</span><em>Ir à largada</em></button>
+ </nav>
+ <p id="recorde-ambar" class="legenda">Corrida a pé, três portais. Recordes só neste navegador. Abrir o mapa interrompe a prova.</p>
+ <div class="opts"><label><input type="checkbox" id="eco"> Modo leve</label><label><input type="checkbox" id="reduzir"> Menos movimento</label></div>
+ <a class="linhas-link" href="./transportes.html#ambar">Transportes de Lumen</a>
+ <a id="mirante" href="./mirante.html">Ir direto ao Mirante</a>
+ <p class="legenda" id="guardar">As luzes ficam salvas neste navegador.</p>
+</dialog>
+<script defer src="./rail-audio.js?v=80ea9de2e00274"></script>
+<script type="module" src="./ambar.js?v=80ea9de2e00274"></script>
+</body>
+</html>

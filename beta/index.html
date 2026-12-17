@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081327">
+<meta name="referrer" content="same-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%2307152b'/%3E%3Cpath d='M4 9H16L24 24L32 9H44L24 43Z' fill='%2380ffe9'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="./beta.css?v=80ea9de2e00274">
+<script type="module" src="./beta-entrada.js?v=80ea9de2e00274"></script>
+<title>Mirante Zero · Sinal Zero</title>
+<meta name="description" content="Conheça Lumen pelo navegador. Beta solo gratuita, sem conta ou compras reais.">
+</head>
+<body>
+<main class="portal" data-forma="veloz" data-cor="ciano">
+<header>
+  <span class="sr">Sinal Zero</span><svg class="logo" aria-hidden="true" viewBox="0 0 448 170">
+ <!-- SINAL ZERO: caracteres desenhados em duas fileiras; o O é o eclipse de Lumen. -->
+ <g fill="currentColor">
+ <path d="M18 0H91L80 17H24L18 23V30H69L84 45V60L67 76H0L11 59H61L66 54V47H15L0 32V17Z"/>
+ <path d="M100 0H120V76H100Z"/>
+ <path d="M136 0H154L204 49V0H223V76H205L155 27V76H136Z"/>
+ <path d="M232 76L277 0H302L347 76H324L315 61H265L274 46H306L289 16L255 76Z"/>
+ <path d="M355 0H375V59H448L438 76H355Z"/>
+ </g>
+ <g fill="#92ffeb">
+ <path d="M0 94H103V108L36 153H104L94 170H0V156L68 111H0Z"/>
+ <path d="M116 94H211L201 111H136V124H192L183 139H136V153H212L202 170H116Z"/>
+ <path fill-rule="evenodd" d="M225 94H305L322 111V130L304 145H292L326 170H295L265 146H245V170H225ZM245 111V129H295L302 123V117L296 111Z"/>
+ <path fill-rule="evenodd" d="M372 94H410A38 38 0 0 1 410 170H372A38 38 0 0 1 372 94ZM375 111A21 21 0 0 0 375 153H407A21 21 0 0 0 407 111Z"/>
+ </g></svg>
+
+  <nav aria-label="Opções de jogo">
+    <a href="./lojas-beta.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V8l3-5h12l3 5v2q-3 4-6 0-3 4-6 0-3 4-6 0Zm2 3v7h14v-7M9 20v-5h6v5"/></svg>Lojas</a>
+    <a href="https://aigodsend15-ship-it.github.io/sinal-zero/" rel="noreferrer">Clássico<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </nav>
+</header>
+<div class="scene" role="img" aria-label="Prévia do traje Veloz em ciano com a cidade de Lumen ao fundo">
+  <canvas id="panorama" aria-hidden="true"></canvas>
+  <div class="deck" aria-hidden="true"></div>
+  <div class="hero" aria-hidden="true"><svg class="avatar" viewBox="0 0 320 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="j" x2=".86" y2="1">
+      <stop stop-color="#758caa"/><stop offset=".21" stop-color="#344362"/><stop offset=".54" stop-color="#182340"/><stop offset=".86" stop-color="#0b1024"/><stop offset="1" stop-color="#64466d"/>
+    </linearGradient>
+    <linearGradient id="k">
+      <stop stop-color="#ffbc85"/><stop offset=".53" stop-color="#be7857"/><stop offset="1" stop-color="#642f3c"/>
+    </linearGradient>
+    <linearGradient id="p" x2=".95" y2=".27">
+      <stop stop-color="#4d6079"/><stop offset=".25" stop-color="#223454"/><stop offset=".55" stop-color="#121b37"/><stop offset="1" stop-color="#090e1e"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".4" y2="1">
+      <stop stop-color="#f7edef"/><stop offset=".18" stop-color="#91adc9"/><stop offset=".48" stop-color="#51647d"/><stop offset=".55" stop-color="#1f3048"/><stop offset="1" stop-color="#426888"/>
+    </linearGradient>
+    <linearGradient id="h" x2=".8" y2=".35"><stop stop-color="#83abcb"/><stop offset=".3" stop-color="#203960"/><stop offset=".65" stop-color="#0f1c39"/><stop offset="1" stop-color="#090e20"/></linearGradient>
+    <linearGradient id="v" x2=".5" y2="1">
+      <stop stop-color="white"/><stop offset=".32" stop-color="currentColor"/><stop offset=".78" stop-color="currentColor" stop-opacity=".84"/><stop offset="1" stop-color="currentColor" stop-opacity=".17"/>
+    </linearGradient>
+    <radialGradient id="g"><stop stop-color="currentColor" stop-opacity=".69"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="155" cy="565" rx="143" ry="21" fill="#020814" opacity=".87"/>
+  <ellipse cx="155" cy="565" rx="139" ry="24" fill="url(#g)" opacity=".46"/>
+  <!-- Long coat, behind the legs. -->
+  <g class="coat">
+    <path fill="#090e23" d="M126 247 217 262Q263 331 296 409L184 454 66 412Q115 277 126 247"/>
+    <path fill="currentColor" opacity=".41" d="m92 380 167 28-78 38-111-40z"/>
+    <path fill="#080d20" d="m157 302 80 2 29 96-164-14z"/>
+  </g>
+  <!-- Boots -->
+  <g fill="url(#j)" stroke="#080c1c" stroke-width="2">
+    <path d="M76 499 112 507 110 532 116 552 115 565 34 562Q29 550 38 545L67 535Z"/>
+    <path d="m198 506 46-3 2 27 13 22-1 15-54 4-28-8 2-13 19-11z"/>
+  </g>
+  <path fill="#020819" d="m34 553 68 3 13-6-1 14-81-2zm143 0 26 6 54-6v14l-54 5-27-8z"/>
+  <path stroke="currentColor" stroke-width="3" fill="none" d="m33 557 44 1 9-7 17-1m75 10 27 6 52-5M69 530l37 3m95 8 42-7"/>
+  <path fill="url(#metal)" d="m38 545 29-11 16 8-11 8-33-1zm162 1 44-8 5 7-40 6zm-133-13 6-20 11 5-4 17z"/>
+  <!-- Tapered trousers, knee braces, cargo straps -->
+  <path fill="url(#p)" stroke="#0b1024" stroke-width="2" d="M116 250 212 247 221 305 220 345 227 372 225 396 236 419 245 501 249 520 199 529 194 500 182 439 181 410 149 332 132 382 133 407 120 431 111 526 66 519 69 475 79 411 86 395 94 318Z"/>
+  <g fill="#0a1229">
+    <path d="m108 282 45 26-8 27-20 56-3-28 9-24-29-23zm48 54 19 23 11 49 15-3 13-21-16 4-22-39 35-41 3-27-73 21z"/>
+    <path d="m219 409-32 21 36-1-22 10 32 39-6-44-13-3 13-8zm-132-9 41 7-14 12-26-5 16-2-17-6zm-3 24 30 15-18 48-2-39z"/>
+    <path d="m69 485 45 10-1 16-10 12-36-6zm127 16 48-11 2 20-44 11z"/>
+  </g>
+  <g fill="none" stroke="#7083aa" stroke-width="2">
+    <path d="m78 472 11-44 26 6m-3-98 29-6m43 70 35-15m-15 99-9-32 10-6m21-78-19-3-17 7"/>
+  </g>
+  <path fill="url(#j)" d="m84 337 32 5-5 37-34-3zm104-20 35-7 9 43-36 5z"/>
+  <path fill="#0b152c" d="m82 337 38 4-4 10-18 3-17-7zm104-19 38-9 3 8-14 10-24 1z"/>
+  <path fill="currentColor" d="m90 337 4 1-5 35h-5zm8 1 7 1-5 35h-7zm100-20 17-4 1 3-18 4zm2 8 9-2 1 3-9 2z"/>
+  <path fill="url(#metal)" d="m179 409 10-8 28-1-15 15-16 7zm-98-13 21-10 17 5-9 9zm-9 97 30 7-1 5-30-6zm135 16 35-9 1 6-35 9z"/>
+  <path fill="none" stroke="currentColor" stroke-width="2" d="m180 410 11 16 9 36m-85 0-6 27m106-96 8-11-4-16"/>
+  <path fill="none" stroke="#fabfaa" stroke-width="2" d="m223 356 4 16-2 24 11 23 9 82"/>
+  <g class="coat">
+    <path fill="url(#j)" d="m107 233 113-3c46 60 46 113 86 179l-94 39-30-128-23 87-100 16c41-126 30-138 48-190"/>
+    <path fill="#0c152f" d="m105 278-29 123 40-9 29-84 10 29 18-30 49 64-14-70 50 68-35-88z"/>
+    <path fill="currentColor" d="m67 400 88-17-2 8-88 17zm142 29 89-34 3 7-90 35zM103 285l4-1-27 98-5 5z"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" d="m107 290-42 126 91-16 22-83m10 10 27 115 86-34"/>
+  </g>
+  <!-- Neck and head in three-quarter profile. -->
+  <path fill="url(#k)" d="m123 42 56-8 9 42-4 21 5 26-46 5-1-31-16-3-5-12-6-2-2-4 5-10-4-14z"/>
+  <path fill="#632c32" d="m132 97 21-5-9 17-1-11zm-14-38 18 1-16 5zm9 24-7-2 14-1zm36-15 20 20-1 14-27-13z"/>
+  <g class="hair">
+    <g class="corte-base">
+    <path fill="url(#h)" d="M114 58 97 53l18-9-12-8 18-4-9-8 24 2-4-12 21 7 11-10 4 12 27 2-11 7 18 12-12 3 11 14-11-2 7 20-11-7 2 16-29-11-6-16-12 19-1-30-7 11-4-10-11 17z"/>
+    <path fill="#385473" d="m110 38 28-5-10 9 21-12-23 5 2 3zm31-14 18 4-17 10 8-9zm26 12 11-7 12 2z"/>
+    <path fill="none" stroke="#ffd4ae" stroke-width="1.7" d="m162 15 6 9 23 1-7 6 16 12-10 2 10 15-10-2 5 16"/>
+    </g>
+    <g class="repicado">
+      <path fill="url(#h)" d="M105 47 115 28 148 14 189 21 201 39 178 49 159 49 132 55Z"/>
+      <path fill="currentColor" d="M112 42 122 29 169 19 142 31 161 27 128 44Z"/>
+      <path fill="#263954" d="m146 50 46-12-4 33-25-11z"/>
+      <path stroke="currentColor" stroke-width="2.5" d="m164 51 23-5m-20 11 20-5"/>
+    </g>
+    <path fill="currentColor" d="m159 63 19 4 5 5-16-2-7 8z"/>
+    <circle cx="153" cy="68" r="11" fill="url(#metal)"/><circle cx="153" cy="68" r="9" fill="#0c1932"/>
+    <circle cx="153" cy="68" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path fill="#10172b" d="m113 60 32 1-2 5-29 7z"/>
+    <path fill="url(#v)" d="m114 61 31 1-19 5-11 1z"/>
+  </g>
+  <g class="helm">
+    <path fill="url(#j)" d="M108 65Q100 9 161 16 204 22 199 69L181 96 137 101 115 85Z"/>
+    <path fill="url(#metal)" d="M108 52Q110 14 164 18L136 32 130 46Z"/>
+    <path fill="#040b19" d="m105 50 72-12 8 39-33 23-35-14z"/>
+    <path fill="url(#v)" d="m105 53 69-12-7 30-50 14-9-12z"/>
+    <path fill="#fff" opacity=".8" d="m112 56 45-9-34 11-9 12z"/>
+    <path fill="url(#j)" d="m187 30-29 45-39 10 20 16 44-6 13-27z"/>
+    <circle cx="172" cy="64" r="16" fill="#080d21"/><circle cx="172" cy="64" r="11" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path fill="currentColor" d="m182 80 12-7-4 10-35 12-13-2z"/>
+  </g>
+  <!-- Tech jacket, vents, diamond beacon. -->
+  <path fill="url(#j)" d="M137 109 195 104 229 129 218 221 227 256 193 282 101 268 99 217 93 144Z"/>
+  <path fill="#0a142b" d="m107 149 39 20 21 61 18-43 29-48-1 88-18 22-53-6 12-17-28-22z"/>
+  <path fill="url(#metal)" d="m133 117-10-21 67-17 14 22-10 24-53 13z"/>
+  <path fill="url(#p)" d="m129 108 65-22 7 16-12 18-48 14z"/>
+  <path fill="currentColor" d="m126 100 64-19 2 6-65 19zm11 18 15 5 29-7-2 4-26 7-14-5z"/>
+  <path fill="url(#j)" d="m120 121 37 11 41-27 36 23-12 19-62 17-54-28z"/>
+  <path stroke="currentColor" stroke-width="3" fill="none" d="m124 134 36 18 48-25 19 11m-101 73 6 20 45 16 28-11"/>
+  <path fill="url(#g)" d="M116 124h112v112H116z"/>
+  <path fill="url(#v)" fill-rule="evenodd" d="m167 152 31 25-26 37-33-30zm-19 31 23 22 18-27-21-17zm21-13 11 10-10 14-12-12z"/>
+  <path fill="#f7fdff" d="m168 152 25 21-25-15-21 15zm0 18-8 12 10 7-2-7 8-3z"/>
+  <path fill="none" stroke="#32415d" stroke-width="3" d="m118 246 70 19 31-20m-61-38 9 12-20-6m-1 6 20 7"/>
+  <path fill="#0b1023" d="m101 250 75 20 48-26 5 19-51 25-76-17z"/>
+  <path fill="url(#metal)" d="m129 259 28 6-3 17-29-6zm68 2 18-10 4 13-18 12z"/>
+  <path fill="currentColor" d="m158 269 19 5 19-9 2 7-20 8-20-5z"/>
+  <!-- Left sleeve and glove -->
+  <path fill="url(#j)" d="m109 123 16-6 17 23-15 66 5 12-9 8 4 15-16 53-30-4-5-53 12-47-5-37z"/>
+  <path fill="url(#p)" d="m90 151 42-15 4 19-42 26-11-12zm-9 91 39-21-14 32-7 6 17 1-8 32-26-7z"/>
+  <path fill="currentColor" d="m86 149 45-21 3 8-49 25zm-2 19 46-25-2 5-43 26zm-6 85 38 9-1 5-36-8z"/>
+  <path fill="#091022" d="m126 174 2 26-17 12-14-6 14-4-21-7zm-47 41 31 8-30 11 13-10zM82 285l28 8-2 25-9 18-15-2-8-16z"/>
+  <path fill="url(#metal)" d="m80 297 17 3-6 19-12-4zm10-30 16 4-3 13-15-4z"/>
+  <path fill="currentColor" d="m78 284 33 6-1 6-32-7z"/>
+  <path stroke="#99d9ee" stroke-width="2" fill="none" d="m110 123-25 30 4 36-13 48 5 52"/>
+  <!-- Right arm and wrist -->
+  <path fill="url(#p)" d="m211 118 27 10 19 75-9 15 8 11-11 61-31 1-1-57 10-25-16-32z"/>
+  <path fill="url(#j)" d="m215 120 23 11 16 73-19-23-11 10-18-36zm8 85 18-13 12 11-17 9 13 8-31 8z"/>
+  <path fill="#0a1226" d="m216 280 30 2 4 31-13 18-16-4-6-9z"/>
+  <path fill="currentColor" d="m209 135 34 8 3 10-38-10zm3 17 35 8v4l-34-7zm4 118 31 2-1 6-29-3z"/>
+  <path fill="url(#metal)" d="m226 239 23-4-2 21-26 4zm6 53 15-1 1 17-8 6z"/>
+  <path stroke="#ffc3a2" stroke-width="2" fill="none" d="m212 119 26 9 19 75-9 15 8 11-11 61 5 23-13 18"/>
+  <!-- Reserva vetorial enquanto o modelo da praça carrega. -->
+  <g class="crista">
+    <path fill="url(#h)" d="M107 40 115 12 123 24 133 1 140 12 162 -4 159 10 196 2 183 17 213 20 191 36 148 29Z"/>
+    <path fill="currentColor" d="M107 40 115 12 123 24 133 1 140 12 162 -4 159 10 196 2 183 17 213 20 177 23 180 14 147 22 152 9 131 30 120 30Z"/>
+  </g>
+  <g class="tranca">
+    <path stroke="url(#h)" stroke-width="25" stroke-linecap="round" d="M189 50C225 88 199 112 234 156" fill="none"/>
+    <path stroke="#3c5b7c" stroke-width="15" stroke-dasharray="9 5" d="M189 50C225 88 199 112 234 156" fill="none"/>
+    <path stroke="currentColor" stroke-width="5.5" fill="none" d="m191 68 19-9m-6 49 17-6m-3 50 20-11"/>
+    <path fill="currentColor" d="M228 161 244 153 254 183 242 177 240 189Z"/>
+  </g>
+</svg><canvas id="modelo" aria-hidden="true"></canvas></div>
+</div>
+<button type="button" id="girar" aria-label="Girar avatar" title="Girar avatar" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="10" ry="4.3"/><path d="M8 12V6.5a4 4 0 0 1 8 0V12M8 20v-4m8 4v-4"/></svg>
+  <span>Girar avatar</span>
+</button>
+<section aria-labelledby="titulo">
+  <div class="title">
+    <p class="eyebrow"><i></i>Beta solo</p>
+    <h1 id="titulo">Mirante Zero</h1>
+    <p class="linha07"><svg viewBox="0 0 50 16" width="50" height="16" aria-hidden="true"><path d="M6 8h38" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="8" r="4.5" fill="#0d1d2d" stroke="currentColor" stroke-width="1.5"/><path d="m36 8 6-5 6 5-6 5z" fill="#ffcc94"/></svg><span>Expresso 07 <b>· Caminhe no vagão</b></span></p>
+  </div>
+  <form id="entrada" method="dialog" autocomplete="off" novalidate>
+    <label for="nick">Nick opcional</label>
+    <input id="nick" name="nick" placeholder="Visitante" spellcheck="false" autocapitalize="none" aria-describedby="visibilidade erro" enterkeyhint="go">
+    <p id="visibilidade">Você joga a sós. Apelido, visual e créditos ficam neste navegador.</p>
+    <fieldset class="perfil">
+      <legend class="sr">Detalhes opcionais do avatar</legend>
+      <div class="medidas">
+        <label for="corpo">Corpo
+          <select id="corpo" name="corpo">
+            <option value="neutro">Neutro</option>
+            <option value="feminino">Feminino</option>
+            <option value="masculino">Masculino</option>
+          </select>
+        </label>
+        <label for="cabelo">Cabelo
+          <select id="cabelo" name="cabelo">
+            <option value="classico">Clássico</option>
+            <option value="crista">Crista</option>
+            <option value="tranca">Trança</option>
+            <option value="undercut">Undercut</option>
+          </select>
+        </label>
+        <label for="altura">Altura
+          <select id="altura" name="altura">
+            <option value="medio">Média</option>
+            <option value="baixo">Baixa</option>
+            <option value="alto">Alta</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Traje</legend>
+      <div class="opcoes">
+        <label><input type="radio" name="forma" value="veloz" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 12 6h9l-9 12H3Zm7 0 9-12M2 7h5M1 11h3"/></svg>Veloz</span></label>
+        <label><input type="radio" name="forma" value="prisma"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 18l10 4 10-4L12 2Zm0 0v20M5 13l7 3 7-3"/></svg>Prisma</span></label>
+        <label><input type="radio" name="forma" value="orbita"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="4" transform="rotate(-39 12 12)"/></svg>Órbita</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Cor <span id="tom" aria-hidden="true">Ciano</span></legend>
+      <div class="opcoes cores">
+        <label><input type="radio" name="cor" value="ciano" aria-label="Ciano" checked><span></span></label>
+        <label><input type="radio" name="cor" value="brasa" aria-label="Brasa"><span></span></label>
+        <label><input type="radio" name="cor" value="iris" aria-label="Íris"><span></span></label>
+        <label><input type="radio" name="cor" value="ouro" aria-label="Ouro"><span></span></label>
+      </div>
+    </fieldset>
+    <label class="salvar"><input type="checkbox" id="lembrar">Lembrar nick e visual neste navegador</label>
+    <p id="erro" role="alert"></p>
+    <button type="submit" id="entrar" disabled><span>Entrar no Mirante</span></button>
+    <noscript>Ative o JavaScript para jogar.</noscript>
+    <p class="premium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 5-5h10l5 5-10 12Zm0 0h20M10 4 7 9l5 12 5-12-3-5"/></svg><span><strong>Sem cobrança.</strong> Os créditos são só do jogo.</span></p>
+    <a class="dados" href="./privacidade.html">Privacidade e exclusão de dados</a>
+  </form>
+</section>
+</main>
+</body>
+</html>
